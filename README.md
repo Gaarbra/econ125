@@ -2,7 +2,14 @@
 
 Everything I learned in **Econ 125: Econometrics** (Claremont McKenna, Fall 2026, Prof. Ben Gillen; textbook: Wooldridge, *Introductory Econometrics*). Each topic links to a page with the key formulas, diagrams, simulated plots and worked examples from the textbook, Gillen's lectures and practice exams.
 
-**How to use this:** find the concept below, click it, and you land on the exact section. Every topic page ends with practice questions (answers hidden until you click).
+**How to use this:** find the concept below, click it, and you land on the exact section. Every section is a short lesson built from something you already know:
+
+1. **Start from**: a fact you can accept as given.
+2. **Predict**: commit to an answer (direction, size, units) *before* opening **Resolve**.
+3. **Check**: the same idea on a changed case, so repeating the last answer won't work.
+4. **Diagnose**: if you miss the check, it names the wrong model you're probably using and re-teaches in smaller steps.
+
+**Source check** boxes flag places where a textbook, slide or answer key may be wrong or use a different convention. Start at [page 01](topics/01-probability-and-distributions.md) for the full explanation.
 
 ---
 

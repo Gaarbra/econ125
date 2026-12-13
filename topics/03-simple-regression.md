@@ -1,42 +1,130 @@
 # 03 · Simple Regression
 
 > Lectures 7–8 · Wooldridge Ch. 2 · [Back to the map](../README.md)
+>
+> Format: **Start from** → **Predict** (commit first) → **Resolve** → **Check** on a changed case → **Diagnose** if you miss. Full explanation on [page 01](01-probability-and-distributions.md).
 
 $$y=\beta_0+\beta_1x+u$$
 
-$\beta_1$ is the change in $y$ from a one-unit change in $x$, **holding the unobserved factors in $u$ fixed**. Everything hinges on whether $x$ is related to $u$.
+$\beta_1$ is the change in $y$ from a one-unit change in $x$, **holding the unobserved factors in $u$ fixed**. Everything on this page and the next hinges on whether $x$ is related to $u$.
 
 ---
 
 ## The OLS estimator
 
-OLS chooses $\hat\beta_0,\hat\beta_1$ to minimize $\sum\hat u_i^2$.
+**Start from:** the facts you accepted on page 01. An average is a sum divided by a count, squares are never negative, and squaring makes big misses cost much more than small ones.
+
+### Step 1: the best single guess
+
+**Move.** Before using $x$ at all, ask the simplest version: guess every $y$ with one number $c$, paying the squared miss.
+
+> **Predict.** Hourly wages are 12, 15 and 30 dollars. Which $c$ minimizes $(12-c)^2+(15-c)^2+(30-c)^2$: the median (15), the mean (19), or something else? Give the units and the direction the outlier pulls you.
+
+<details><summary>Resolve</summary>
+
+**The mean, 19 dollars per hour.** Set the derivative to zero: $-2[(12-c)+(15-c)+(30-c)]=0$, so $3c=57$ and $c=19$.
+
+The condition you just solved says **the misses sum to zero**: $(12-19)+(15-19)+(30-19)=-7-4+11=0$. Remember that; it comes back as a residual property.
+
+Direction and size: the outlier pulls the guess **up by 4 dollars per hour** relative to the median. Squared loss punishes the 15-dollar miss on the 30 heavily, so the guess moves toward it.
+
+If you picked the median: the median minimizes the sum of *absolute* misses, not squared misses. Different loss, different answer.
+</details>
+
+> **Check (changed case).** Wages are 12, 15 and 60. Without recomputing in full: does the best guess move, and by how much? Does the median move?
+
+<details><summary>Answer and diagnose</summary>
+
+The mean becomes $87/3=29$, so it moves **up 10 dollars per hour**. The median stays at 15.
+
+**If you said nothing moves:** you are still using the median model. Under squared loss every dollar of the outlier pulls the guess up by $1/n$ dollars: 30 extra dollars divided by 3 people is 10.
+</details>
+
+### Step 2: let the guess depend on x
+
+**Move.** Now allow the guess to be a line, $\hat y_i=b_0+b_1x_i$, and minimize the same thing, $\sum(y_i-b_0-b_1x_i)^2$. Two unknowns give two first-order conditions:
+
+$$\sum\hat u_i=0 \qquad \sum x_i\hat u_i=0$$
+
+The first is the "misses sum to zero" condition from Step 1. The second is new: the misses must be unrelated to $x$, or else tilting the line would reduce them. Solving the two conditions gives
 
 $$\hat\beta_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}=\frac{\widehat{\mathrm{Cov}}(x,y)}{\widehat{\mathrm{Var}}(x)} \qquad \hat\beta_0=\bar y-\hat\beta_1\bar x$$
 
 ![OLS fit with residuals](../assets/03_ols_fit.png)
 
+> **Predict.** In some sample, $\widehat{\mathrm{Cov}}(x,y)=6$ and $\widehat{\mathrm{Var}}(x)=2$, with $x$ in years of schooling and $y$ in dollars per hour. Give the slope with its units and sign.
+
+<details><summary>Resolve</summary>
+
+$\hat\beta_1=6/2=3$ **dollars per hour per year of schooling**, positive. The units of a slope are always (units of $y$) per (unit of $x$): the covariance carries units of $x$ times $y$, and the variance carries units of $x$ squared.
+</details>
+
+> **Check (changed case).** Same data, but schooling is recorded in *months*. Give the new covariance, variance and slope.
+
+<details><summary>Answer and diagnose</summary>
+
+$x$ is multiplied by 12. The covariance × 12 = 72, the variance × 144 = 288, so the slope is $72/288=0.25$ dollars per hour **per month**, which is 3/12 as expected.
+
+**If you said the slope is unchanged:** you are treating a slope as a pure number. It changes whenever the units of $x$ or $y$ change.
+</details>
+
 ### Algebraic properties (always true, by construction)
 
-- $\sum\hat u_i=0$ and $\sum x_i\hat u_i=0$ (these are the first-order conditions)
-- $\sum\hat y_i\hat u_i=0$, but $\sum y_i\hat u_i=\sum\hat u_i^2$
-- $(\bar x,\bar y)$ lies on the regression line, and $\bar{\hat y}=\bar y$
+**Move.** Everything below follows from the two first-order conditions, so it holds in *every* sample:
 
-These hold in *every* sample. That is why "the residuals are uncorrelated with x" says nothing about whether the true error $u$ is.
+- $\sum\hat u_i=0$ and $\sum x_i\hat u_i=0$ (the conditions themselves)
+- $\sum\hat y_i\hat u_i=0$, because $\hat y_i$ is a combination of $1$ and $x_i$
+- $\sum y_i\hat u_i=\sum\hat u_i^2$, because $y_i=\hat y_i+\hat u_i$
+- $(\bar x,\bar y)$ lies on the line, and $\bar{\hat y}=\bar y$ (divide the first condition by $n$)
+
+> **Predict.** You run OLS and find that the residuals are exactly uncorrelated with $x$. Is that evidence that SLR.4 ($E[u\mid x]=0$) holds?
+
+<details><summary>Resolve</summary>
+
+**No evidence at all.** OLS *forces* $\sum x_i\hat u_i=0$ in every sample, including samples where the true error $u$ is strongly related to $x$. The residuals are built to look uncorrelated with $x$. Whether the *true* error is unrelated to $x$ is an assumption you argue for with economics, not something you can check with residuals.
+</details>
+
+---
 
 ## Goodness of fit
 
+**Start from:** $y_i=\hat y_i+\hat u_i$ and $\sum\hat y_i\hat u_i=0$.
+
+**Move.** Subtract $\bar y$ from both sides, square and sum. The cross term vanishes by the property above, so the total variation splits cleanly into an explained part and a residual part:
+
 $$SST=\sum(y_i-\bar y)^2 \quad SSE=\sum(\hat y_i-\bar y)^2 \quad SSR=\sum\hat u_i^2 \quad SST=SSE+SSR$$
+
+Dividing by $SST$ gives the share explained:
 
 $$R^2=\frac{SSE}{SST}=1-\frac{SSR}{SST}=\mathrm{Corr}(y,\hat y)^2$$
 
 ![R-squared](../assets/03_r_squared.png)
 
-A low $R^2$ does not mean a bad estimate of $\beta_1$. Causal questions hold $u$ fixed, so the *size* of $u$ affects precision, not bias.
+> **Predict.** A regression of log wage on education has $R^2=0.186$. Does that mean the estimated return to education is probably biased?
 
-> Notation warning: Wooldridge and Gillen use **SSE = explained** and **SSR = residual**. Stata calls them "Model SS" and "Residual SS."
+<details><summary>Resolve</summary>
+
+**No.** $R^2$ measures how much of the variation in $y$ the line explains. Bias depends on whether $u$ is *related to* $x$, not on how *big* $u$ is. A large $u$ makes the slope noisier (bigger SE), not biased. A high $R^2$ doesn't make a slope causal either.
+</details>
+
+> **Check (changed case).** You add irrelevant noise to $y$ (pure randomness, unrelated to $x$). What happens to $R^2$, to $E[\hat\beta_1]$ and to $se(\hat\beta_1)$?
+
+<details><summary>Answer and diagnose</summary>
+
+$R^2$ **falls**, $E[\hat\beta_1]$ is **unchanged** (the noise is unrelated to $x$, so no bias), and $se$ **rises** (bigger $\sigma^2$).
+
+**If you said the slope becomes biased:** you are linking fit and bias. Separate them: relatedness to $x$ causes bias; size of $u$ affects precision.
+</details>
+
+> **Source check.** Wooldridge and Gillen use **SSE = explained** and **SSR = residual**. Many other textbooks and websites use the *opposite* (SSE = "sum of squared errors" = residual). Stata avoids the problem with "Model SS" and "Residual SS." If a key's $R^2$ formula looks inverted, it's probably using the other convention.
+
+---
 
 ## Units and functional form
+
+**Start from:** a slope is (change in $y$)/(change in $x$), and for small changes $\Delta\log z\approx$ (proportional change in $z$).
+
+**Move.** Replace "change in $y$" or "change in $x$" with "proportional change" wherever there's a log:
 
 | Model | Interpretation of $\beta_1$ |
 |---|---|
@@ -45,11 +133,48 @@ A low $R^2$ does not mean a bad estimate of $\beta_1$. Causal questions hold $u$
 | $y$ on $\log x$ | $\Delta y\approx(\beta_1/100)\%\Delta x$ |
 | $\log y$ on $\log x$ | elasticity: $\%\Delta y=\beta_1\%\Delta x$ |
 
-Exact percent change in a log-level model: $100(e^{\beta_1\Delta x}-1)$. Use it for big changes or dummy variables.
+> **Predict.** $\widehat{\log(wage)}=0.584+0.083\,educ$. What is the predicted effect of one more year of school? Direction, size and units.
 
-**Rescaling:** multiplying $y$ by $c$ multiplies all coefficients and SEs by $c$. Multiplying $x$ by $c$ divides its coefficient and SE by $c$. t-statistics and $R^2$ never change.
+<details><summary>Resolve</summary>
+
+Wages **rise by about 8.3% per year** of schooling ($100\times0.083$). It's a percent, not dollars, because the left side is in logs.
+
+The approximation is good for small coefficients. The exact change is $100(e^{0.083}-1)=8.7\%$. Use the exact formula for big coefficients or dummy variables.
+</details>
+
+> **Check (changed case).** $\widehat{wage}=-0.90+2.4\log(\text{tenure})$, with wage in dollars per hour. Tenure rises 10%. Predicted change in the wage?
+
+<details><summary>Answer and diagnose</summary>
+
+$\Delta\widehat{wage}\approx(2.4/100)(10)=0.24$ **dollars per hour** (up).
+
+**If you said 24% or 2.4 dollars:** you used the log-level rule on a level-log model. Ask which side has the log. A log on the $x$ side means "per 1% change in $x$, $y$ changes by $\beta/100$ in its own units."
+</details>
+
+### Rescaling
+
+> **Predict.** In a level-level wage regression, wage switches from dollars to cents. What happens to $\hat\beta_1$, its SE, its $t$ and $R^2$?
+
+<details><summary>Resolve</summary>
+
+$\hat\beta_1$ and its SE are both **× 100**, so $t$ is **unchanged**. $R^2$ is **unchanged** (it's a ratio of sums of squares in the same units).
+
+General rule: multiplying $y$ by $c$ multiplies all coefficients and SEs by $c$. Multiplying $x$ by $c$ divides its coefficient and SE by $c$. $t$-statistics and $R^2$ never change. With logs, rescaling only shifts the intercept.
+</details>
+
+---
 
 ## SLR assumptions and what they buy
+
+**Start from:** $E[u\mid x]=0$ implies $\mathrm{Cov}(x,u)=0$ (page 01).
+
+### Step 1: unbiasedness
+
+**Move.** Substitute $y_i=\beta_0+\beta_1x_i+u_i$ into the formula for $\hat\beta_1$:
+
+$$\hat\beta_1=\beta_1+\frac{\sum(x_i-\bar x)u_i}{SST_x}$$
+
+The estimate equals the truth plus a noise term. Taking expectations conditional on the $x$'s, the noise term averages to zero exactly when $E[u\mid x]=0$.
 
 | | Assumption | |
 |---|---|---|
@@ -59,9 +184,36 @@ Exact percent change in a log-level model: $100(e^{\beta_1\Delta x}-1)$. Use it 
 | SLR.4 | $E[u\mid x]=0$ | 1–4 ⇒ **unbiased** |
 | SLR.5 | $\mathrm{Var}(u\mid x)=\sigma^2$ | 1–5 ⇒ variance formula below |
 
+> **Predict.** Which assumption is needed just to *compute* $\hat\beta_1$ at all?
+
+<details><summary>Resolve</summary>
+
+**SLR.3.** If every $x_i$ is the same, $SST_x=0$ and the formula divides by zero. Everything else is about whether the computed number is any good.
+</details>
+
+### Step 2: variance
+
+**Move.** Take the variance of the noise term $\sum(x_i-\bar x)u_i/SST_x$ with constant error variance $\sigma^2$ (SLR.5):
+
 $$\mathrm{Var}(\hat\beta_1)=\frac{\sigma^2}{SST_x} \qquad \hat\sigma^2=\frac{SSR}{n-2} \qquad se(\hat\beta_1)=\frac{\hat\sigma}{\sqrt{SST_x}}$$
 
-More spread in $x$ (bigger $SST_x$) and less noise (smaller $\sigma^2$) both give more precise slopes.
+The divisor is $n-2$ because two parameters were estimated (same logic as $n-1$ on page 01).
+
+> **Predict.** You double the spread of $x$ in your sample (every $x_i-\bar x$ doubles), with the same $n$ and $\sigma$. What happens to $se(\hat\beta_1)$?
+
+<details><summary>Resolve</summary>
+
+$SST_x$ is multiplied by 4, so $se$ is **halved**. More spread in $x$ gives the data more leverage to pin down the slope.
+</details>
+
+> **Check (changed case).** Instead, you keep the spread per observation but quadruple $n$. What happens to the SE?
+
+<details><summary>Answer and diagnose</summary>
+
+$SST_x$ is a *sum*, so it also quadruples, and the SE again **halves**. That's the familiar $1/\sqrt n$.
+
+**If you said it doesn't change:** you are treating $SST_x$ as a variance. It's a sum, so it grows with $n$.
+</details>
 
 ---
 
@@ -71,28 +223,48 @@ More spread in $x$ (bigger $SST_x$) and less noise (smaller $\sigma^2$) both giv
 
 $$\widehat{salary}=963.191+18.501\,roe \qquad n=209$$
 
-Salary is in \$1,000s and roe is in percentage points. A 1-point rise in roe predicts an \$18,501 higher salary. At roe = 0 the predicted salary is \$963,191.
+Salary is in thousands of dollars and roe is in percentage points.
+
+> **Predict** the dollar effect of a 1-point rise in roe before opening.
+
+<details><summary>Solution</summary>
+
+$18.501$ thousand = **18,501 dollars** higher predicted salary. At roe = 0 the predicted salary is 963,191 dollars.
+</details>
 
 **2. Return to education in logs (Wooldridge Ex. 2.10).**
 
 $$\widehat{\log(wage)}=0.584+0.083\,educ \qquad n=526,\ R^2=0.186$$
 
-Each extra year of school predicts about **8.3%** higher wages (exactly $100(e^{0.083}-1)=8.7\%$). Education explains only 18.6% of wage variation, which says nothing about whether 0.083 is causal.
+<details><summary>Solution</summary>
 
-**3. Elasticity (Wooldridge Ex. 2.11).** $\widehat{\log(salary)}=4.822+0.257\log(sales)$. A 1% increase in firm sales predicts a 0.257% increase in CEO salary.
+Each extra year of school predicts about **8.3%** higher wages (exactly $100(e^{0.083}-1)=8.7\%$). Education explains only 18.6% of wage variation, which says nothing about whether 0.083 is causal.
+</details>
+
+**3. Elasticity (Wooldridge Ex. 2.11).** $\widehat{\log(salary)}=4.822+0.257\log(sales)$.
+
+<details><summary>Solution</summary>
+
+A 1% increase in firm sales predicts a **0.257%** increase in CEO salary.
+</details>
 
 ---
 
 ## Practice
 
-<details><summary>If wage is measured in cents instead of dollars, what happens to β̂₁ and its t-stat in a level-level wage regression?</summary>
+<details><summary>If wage is measured in cents instead of dollars, what happens to the slope and its t-stat in a level-level wage regression?</summary>
 
-$\hat\beta_1$ and its SE are multiplied by 100. The t-stat and $R^2$ are unchanged.
+$\hat\beta_1$ and its SE are multiplied by 100. The $t$-stat and $R^2$ are unchanged.
 </details>
 
 <details><summary>Why can't we conclude the 8.3% return to education is causal?</summary>
 
-Ability, family background, etc. sit in $u$ and are likely correlated with education, violating SLR.4. See [omitted variable bias](04-multiple-regression-estimation.md#omitted-variable-bias).
+Ability, family background and so on sit in $u$ and are likely correlated with education, violating SLR.4. See [omitted variable bias](04-multiple-regression-estimation.md#omitted-variable-bias).
+</details>
+
+<details><summary>Residuals from an OLS regression sum to 0.4. What went wrong?</summary>
+
+Either the regression has no intercept (only the intercept's first-order condition forces $\sum\hat u_i=0$) or it's rounding error. With an intercept, the residuals sum to exactly zero.
 </details>
 
 ---
