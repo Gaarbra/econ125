@@ -13,7 +13,7 @@ When $y\in\{0,1\}$, a regression models $P(y=1\mid\mathbf x)$.
 $$P(y=1\mid\mathbf x)=\beta_0+\beta_1x_1+\cdots+\beta_kx_k$$
 
 - $\beta_j$ = change in the probability (in **percentage points**) from a one-unit increase in $x_j$.
-- **Always heteroskedastic:** $\operatorname{Var}(y\mid\mathbf x)=p(\mathbf x)[1-p(\mathbf x)]$. Always use robust SEs.
+- **Always heteroskedastic:** $\mathrm{Var}(y\mid\mathbf x)=p(\mathbf x)[1-p(\mathbf x)]$. Always use robust SEs.
 - Pros: easy, coefficients are marginal effects. Cons: predictions can leave [0, 1]; effects are constant.
 
 ### Efficient LPM with weighted least squares

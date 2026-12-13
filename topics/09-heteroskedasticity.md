@@ -2,7 +2,7 @@
 
 > Lectures 19–20 · Wooldridge Ch. 8 · [Back to the map](../README.md)
 
-Heteroskedasticity: $\operatorname{Var}(u\mid\mathbf x)$ changes with $\mathbf x$. MLR.5 fails.
+Heteroskedasticity: $\mathrm{Var}(u\mid\mathbf x)$ changes with $\mathbf x$. MLR.5 fails.
 
 ![Heteroskedastic scatter](../assets/09_hetero_scatter.png)
 
@@ -27,13 +27,13 @@ flowchart TD
 
 ## Robust (White–Huber–Eicker) standard errors
 
-$$\widehat{\operatorname{Var}}_{WHE}(\hat\beta_1)=\frac{\sum_i(x_i-\bar x)^2\hat u_i^2}{SST_x^2} \qquad \widehat{\operatorname{Var}}_{WHE}(\hat\beta_j)=\frac{\sum_i\hat e_{ij}^2\hat u_i^2}{\big(\sum_i\hat e_{ij}^2\big)^2}$$
+$$\widehat{\mathrm{Var}}_{WHE}(\hat\beta_1)=\frac{\sum_i(x_i-\bar x)^2\hat u_i^2}{SST_x^2} \qquad \widehat{\mathrm{Var}}_{WHE}(\hat\beta_j)=\frac{\sum_i\hat e_{ij}^2\hat u_i^2}{\big(\sum_i\hat e_{ij}^2\big)^2}$$
 
-With $\bar x=0$ and $\operatorname{Var}(x)=1$: $SST_x=n$, so $\widehat{\operatorname{Var}}_{WHE}=\frac{1}{n^2}\sum x_i^2\hat u_i^2$.
+With $\bar x=0$ and $\mathrm{Var}(x)=1$: $SST_x=n$, so $\widehat{\mathrm{Var}}_{WHE}=\frac{1}{n^2}\sum x_i^2\hat u_i^2$.
 
 **Robust vs classical:**
 
-$$\frac{\operatorname{Var}_{WHE}(\hat\beta_j)}{\operatorname{Var}_{classical}(\hat\beta_j)}\approx1+2\operatorname{Corr}(e_j^2,\hat u^2)$$
+$$\frac{\mathrm{Var}_{WHE}(\hat\beta_j)}{\mathrm{Var}_{classical}(\hat\beta_j)}\approx1+2\mathrm{Corr}(e_j^2,\hat u^2)$$
 
 ![Robust vs classical](../assets/09_robust_vs_classical.png)
 
@@ -53,7 +53,7 @@ $$\frac{\operatorname{Var}_{WHE}(\hat\beta_j)}{\operatorname{Var}_{classical}(\h
 
 ## Weighted least squares
 
-If $\operatorname{Var}(u\mid\mathbf x)=\sigma^2h(\mathbf x)$ with $h$ known, divide everything by $\sqrt h$:
+If $\mathrm{Var}(u\mid\mathbf x)=\sigma^2h(\mathbf x)$ with $h$ known, divide everything by $\sqrt h$:
 
 $$\frac{y}{\sqrt h}=\beta_0\frac{1}{\sqrt h}+\beta_1\frac{x_1}{\sqrt h}+\cdots+\frac{u}{\sqrt h}$$
 
@@ -64,7 +64,7 @@ $$\frac{y}{\sqrt h}=\beta_0\frac{1}{\sqrt h}+\beta_1\frac{x_1}{\sqrt h}+\cdots+\
 
 ## Feasible GLS (FGLS)
 
-When $h$ is unknown, model it as $\operatorname{Var}(u\mid\mathbf x)=\sigma^2\exp(\delta_0+\delta_1x_1+\cdots)$:
+When $h$ is unknown, model it as $\mathrm{Var}(u\mid\mathbf x)=\sigma^2\exp(\delta_0+\delta_1x_1+\cdots)$:
 
 1. Run OLS, save $\hat u$.
 2. Regress $\log(\hat u^2)$ on the $x$'s.

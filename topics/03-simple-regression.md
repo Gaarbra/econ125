@@ -12,7 +12,7 @@ $\beta_1$ is the change in $y$ from a one-unit change in $x$, **holding the unob
 
 OLS chooses $\hat\beta_0,\hat\beta_1$ to minimize $\sum\hat u_i^2$.
 
-$$\hat\beta_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}=\frac{\widehat{\operatorname{Cov}}(x,y)}{\widehat{\operatorname{Var}}(x)} \qquad \hat\beta_0=\bar y-\hat\beta_1\bar x$$
+$$\hat\beta_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}=\frac{\widehat{\mathrm{Cov}}(x,y)}{\widehat{\mathrm{Var}}(x)} \qquad \hat\beta_0=\bar y-\hat\beta_1\bar x$$
 
 ![OLS fit with residuals](../assets/03_ols_fit.png)
 
@@ -28,7 +28,7 @@ These hold in *every* sample. That is why "the residuals are uncorrelated with x
 
 $$SST=\sum(y_i-\bar y)^2 \quad SSE=\sum(\hat y_i-\bar y)^2 \quad SSR=\sum\hat u_i^2 \quad SST=SSE+SSR$$
 
-$$R^2=\frac{SSE}{SST}=1-\frac{SSR}{SST}=\operatorname{Corr}(y,\hat y)^2$$
+$$R^2=\frac{SSE}{SST}=1-\frac{SSR}{SST}=\mathrm{Corr}(y,\hat y)^2$$
 
 ![R-squared](../assets/03_r_squared.png)
 
@@ -57,9 +57,9 @@ Exact percent change in a log-level model: $100(e^{\beta_1\Delta x}-1)$. Use it 
 | SLR.2 | Random sample | |
 | SLR.3 | Sample variation in $x$ | |
 | SLR.4 | $E[u\mid x]=0$ | 1–4 ⇒ **unbiased** |
-| SLR.5 | $\operatorname{Var}(u\mid x)=\sigma^2$ | 1–5 ⇒ variance formula below |
+| SLR.5 | $\mathrm{Var}(u\mid x)=\sigma^2$ | 1–5 ⇒ variance formula below |
 
-$$\operatorname{Var}(\hat\beta_1)=\frac{\sigma^2}{SST_x} \qquad \hat\sigma^2=\frac{SSR}{n-2} \qquad se(\hat\beta_1)=\frac{\hat\sigma}{\sqrt{SST_x}}$$
+$$\mathrm{Var}(\hat\beta_1)=\frac{\sigma^2}{SST_x} \qquad \hat\sigma^2=\frac{SSR}{n-2} \qquad se(\hat\beta_1)=\frac{\hat\sigma}{\sqrt{SST_x}}$$
 
 More spread in $x$ (bigger $SST_x$) and less noise (smaller $\sigma^2$) both give more precise slopes.
 

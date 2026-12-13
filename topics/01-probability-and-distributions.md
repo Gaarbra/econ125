@@ -28,11 +28,11 @@ Expectation is **linear**, which is why OLS algebra works so cleanly. It is *not
 
 ## Variance, covariance, correlation
 
-$$\operatorname{Var}(X)=E[(X-\mu)^2]=E[X^2]-\mu^2$$
+$$\mathrm{Var}(X)=E[(X-\mu)^2]=E[X^2]-\mu^2$$
 
-$$\operatorname{Var}(aX+bY)=a^2\operatorname{Var}X+b^2\operatorname{Var}Y+2ab\operatorname{Cov}(X,Y)$$
+$$\mathrm{Var}(aX+bY)=a^2\mathrm{Var}X+b^2\mathrm{Var}Y+2ab\mathrm{Cov}(X,Y)$$
 
-$$\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y] \qquad \operatorname{Corr}(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}\in[-1,1]$$
+$$\mathrm{Cov}(X,Y)=E[XY]-E[X]E[Y] \qquad \mathrm{Corr}(X,Y)=\frac{\mathrm{Cov}(X,Y)}{\sigma_X\sigma_Y}\in[-1,1]$$
 
 - Independence ⇒ zero covariance. The reverse is **false** (e.g. $Y=X^2$ with symmetric $X$).
 - The variance formula for $aX+bY$ is the engine behind every "SE of a linear combination" question later ([topic 05](05-multiple-regression-inference.md#testing-a-linear-combination)).
@@ -45,7 +45,7 @@ $E[Y\mid X]$ is the average of $Y$ for each value of $X$. It is the best predict
 
 > **Example.** Average wage is 30 dollars for college grads (40% of workers) and 20 dollars for everyone else. Then $E[\text{wage}]=0.4(30)+0.6(20)=24$ dollars.
 
-**Key implication for regression:** if $E[u\mid x]=0$ then $E[u]=0$ **and** $\operatorname{Cov}(x,u)=0$. This is why the zero-conditional-mean assumption (MLR.4) delivers unbiased OLS.
+**Key implication for regression:** if $E[u\mid x]=0$ then $E[u]=0$ **and** $\mathrm{Cov}(x,u)=0$. This is why the zero-conditional-mean assumption (MLR.4) delivers unbiased OLS.
 
 ## The distributions you need
 
@@ -64,7 +64,7 @@ Useful links: $F_{1,df}=t_{df}^2$, and $q\cdot F_{q,df}\to\chi^2_q$ as $df\to\in
 
 A statistic like $\bar x$ changes from sample to sample. Its **sampling distribution** describes that variation.
 
-$$E[\bar x]=\mu \qquad \operatorname{Var}(\bar x)=\frac{\sigma^2}{n} \qquad se(\bar x)=\frac{s}{\sqrt n}$$
+$$E[\bar x]=\mu \qquad \mathrm{Var}(\bar x)=\frac{\sigma^2}{n} \qquad se(\bar x)=\frac{s}{\sqrt n}$$
 
 - Quadrupling $n$ halves the standard error.
 - The sample variance $s^2=\frac{1}{n-1}\sum(x_i-\bar x)^2$ is unbiased (dividing by $n$ would be biased down). Its square root $s$ is biased but consistent.
@@ -75,7 +75,7 @@ $$E[\bar x]=\mu \qquad \operatorname{Var}(\bar x)=\frac{\sigma^2}{n} \qquad se(\
 |---|---|
 | **Unbiased** | $E[\hat\theta]=\theta$ for any sample size |
 | **Efficient** | smallest variance among a class of estimators |
-| **Consistent** | $\hat\theta\to\theta$ as $n\to\infty$ (written $\operatorname{plim}\hat\theta=\theta$) |
+| **Consistent** | $\hat\theta\to\theta$ as $n\to\infty$ (written $\mathrm{plim}\hat\theta=\theta$) |
 
 An estimator can be biased but consistent (IV, FGLS, MLE) or unbiased but inconsistent (rare in practice).
 
@@ -92,11 +92,11 @@ The CLT is why t-tests and F-tests remain approximately valid even when regressi
 
 ## Worked examples
 
-**1. Variance of a portfolio (Wooldridge App. B style).** $X$ and $Y$ have variances 4 and 9 and covariance −2. Find $\operatorname{Var}(2X-Y)$.
+**1. Variance of a portfolio (Wooldridge App. B style).** $X$ and $Y$ have variances 4 and 9 and covariance −2. Find $\mathrm{Var}(2X-Y)$.
 
 $$4(4)+1(9)+2(2)(-1)(-2)=16+9+8=33$$
 
-Careful with the sign: $a=2$, $b=-1$, so $2ab\operatorname{Cov}=2(2)(-1)(-2)=+8$.
+Careful with the sign: $a=2$, $b=-1$, so $2ab\mathrm{Cov}=2(2)(-1)(-2)=+8$.
 
 **2. Standard error and sample size (Gillen, Lecture 4).** A survey of 100 people gives $se(\bar x)=3$. How many people are needed for $se=1.5$?
 
@@ -113,7 +113,7 @@ Not necessarily. Zero correlation only rules out a *linear* relationship. $Y=X^2
 
 <details><summary>Why does <i>E[u | x] = 0</i> imply <i>Cov(x, u) = 0</i>?</summary>
 
-By iterated expectations, $E[xu]=E\big[x\,E[u\mid x]\big]=E[x\cdot0]=0$, and $E[u]=0$, so $\operatorname{Cov}(x,u)=E[xu]-E[x]E[u]=0$.
+By iterated expectations, $E[xu]=E\big[x\,E[u\mid x]\big]=E[x\cdot0]=0$, and $E[u]=0$, so $\mathrm{Cov}(x,u)=E[xu]-E[x]E[u]=0$.
 </details>
 
 ---

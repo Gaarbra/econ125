@@ -40,15 +40,15 @@ $$y_t=\beta_0+\beta_1x_t+\beta_2t+\beta_3Q2_t+\beta_4Q3_t+\beta_5Q4_t+u_t$$
 ## Stationarity and persistence
 
 - **Stationary:** the distribution doesn't shift over time (constant mean and variance; covariances depend only on the gap between periods).
-- **Weakly dependent:** $\operatorname{Corr}(x_t,x_{t+h})\to0$ as $h\to\infty$.
+- **Weakly dependent:** $\mathrm{Corr}(x_t,x_{t+h})\to0$ as $h\to\infty$.
 
 ![MA, AR, random walk](../assets/12_processes.png)
 
 | Process | Form | Behavior |
 |---|---|---|
 | MA(1) | $y_t=e_t+\alpha e_{t-1}$ | stationary; memory of one period |
-| AR(1) | $y_t=\rho y_{t-1}+e_t,\ \lvert\rho\rvert<1$ | stationary; $\operatorname{Corr}(y_t,y_{t+h})=\rho^h$; shocks decay |
-| Random walk | $y_t=y_{t-1}+e_t$ | **unit root**; $\operatorname{Var}(y_t)=t\sigma^2$; shocks are permanent |
+| AR(1) | $y_t=\rho y_{t-1}+e_t,\ \lvert\rho\rvert<1$ | stationary; $\mathrm{Corr}(y_t,y_{t+h})=\rho^h$; shocks decay |
+| Random walk | $y_t=y_{t-1}+e_t$ | **unit root**; $\mathrm{Var}(y_t)=t\sigma^2$; shocks are permanent |
 | Random walk + drift | $y_t=\alpha+y_{t-1}+e_t$ | trend plus unit root |
 
 **Fix for a unit root: first-difference.** $\Delta y_t=y_t-y_{t-1}$. A random walk becomes white noise. Logs then differences give growth rates: $100\Delta\log y_t\approx\%\Delta y_t$.
@@ -81,7 +81,7 @@ $$H_0:\theta=0\ \text{(unit root, non-stationary)}\qquad H_1:\theta<0\ \text{(st
 
 ## Serial correlation
 
-$\operatorname{Corr}(u_t,u_s)\ne0$: TS.5 fails.
+$\mathrm{Corr}(u_t,u_s)\ne0$: TS.5 fails.
 
 - Under strict exogeneity, OLS is still **unbiased and consistent**. Classical **and** robust SEs are wrong (usually too small when $\rho>0$).
 - With a lagged $y$ regressor **and** serially correlated errors, OLS is inconsistent.

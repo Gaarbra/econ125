@@ -44,8 +44,8 @@ The coefficient on $x_t$ is $\hat\theta$, with its SE printed.
 | TS.1 | Linear in parameters; **stationary, weakly dependent** process | more than MLR.1 |
 | TS.2 | No perfect collinearity | same as MLR.3 |
 | TS.3 | **Strict exogeneity**: $E[u_t\mid\mathbf X]=0$, so $u_t$ is uncorrelated with past, present and future $x$ | more than MLR.4 |
-| TS.4 | Homoskedasticity, $\operatorname{Var}(u_t\mid\mathbf X)=\sigma^2$ | stronger than MLR.5 |
-| TS.5 | No serial correlation, $\operatorname{Corr}(u_t,u_s\mid\mathbf X)=0$ | random sampling gives this in cross-sections |
+| TS.4 | Homoskedasticity, $\mathrm{Var}(u_t\mid\mathbf X)=\sigma^2$ | stronger than MLR.5 |
+| TS.5 | No serial correlation, $\mathrm{Corr}(u_t,u_s\mid\mathbf X)=0$ | random sampling gives this in cross-sections |
 | TS.6 | Normality | like MLR.6 |
 
 - TS.1–3 ⇒ OLS unbiased. TS.1–5 ⇒ usual variance formula, BLUE. TS.1–6 ⇒ exact t and F.

@@ -19,14 +19,14 @@ flowchart LR
 
 | Condition | Math | Testable? |
 |---|---|---|
-| **Relevance** | $\operatorname{Cov}(z,x)\ne0$; first-stage $H_0:\pi_1=0$ must be **rejected** | Yes, with the first stage |
-| **Validity (exogeneity)** | $\operatorname{Cov}(z,u)=0$: $z$ is unrelated to the omitted factors | No, you must argue it |
+| **Relevance** | $\mathrm{Cov}(z,x)\ne0$; first-stage $H_0:\pi_1=0$ must be **rejected** | Yes, with the first stage |
+| **Validity (exogeneity)** | $\mathrm{Cov}(z,u)=0$: $z$ is unrelated to the omitted factors | No, you must argue it |
 
 **Exclusion restriction:** $z$ affects $y$ *only* through $x$. A strong first stage proves relevance, never validity.
 
 ## The estimator
 
-$$\hat\beta_{1,IV}=\frac{\operatorname{Cov}(z,y)}{\operatorname{Cov}(z,x)} \qquad \text{binary }z:\ \hat\beta_{1,IV}=\frac{\bar y_1-\bar y_0}{\bar x_1-\bar x_0}$$
+$$\hat\beta_{1,IV}=\frac{\mathrm{Cov}(z,y)}{\mathrm{Cov}(z,x)} \qquad \text{binary }z:\ \hat\beta_{1,IV}=\frac{\bar y_1-\bar y_0}{\bar x_1-\bar x_0}$$
 
 The binary-$z$ version (the Wald estimator) is the reduced-form effect divided by the first-stage effect.
 
@@ -46,7 +46,7 @@ With a binary instrument and no controls, $\pi_0$ is the mean of $x$ when $z=0$,
 - **Consistent but biased** in finite samples (when relevant and valid).
 - **Larger SEs than OLS:**
 
-$$\operatorname{Var}(\hat\beta_{1,IV})=\frac{\sigma^2}{SST_x\,R^2_{x,z}}\ \ge\ \frac{\sigma^2}{SST_x}=\operatorname{Var}(\hat\beta_{1,OLS})$$
+$$\mathrm{Var}(\hat\beta_{1,IV})=\frac{\sigma^2}{SST_x\,R^2_{x,z}}\ \ge\ \frac{\sigma^2}{SST_x}=\mathrm{Var}(\hat\beta_{1,OLS})$$
 
   $\hat x$ uses only the part of $x$'s variation driven by $z$, which is small with a weak or binary instrument.
 - **Weak instruments** (small $R^2_{x,z}$): huge SEs, and even a tiny violation of exogeneity causes large inconsistency. Rule of thumb: first-stage F > 10.
@@ -60,7 +60,7 @@ $$\operatorname{Var}(\hat\beta_{1,IV})=\frac{\sigma^2}{SST_x\,R^2_{x,z}}\ \ge\ \
 
 **2. Sleep and exam scores (Gillen practice final).** A dorm fire alarm at 2 a.m. is the instrument for sleep.
 - First stage $Sleep=\pi_0+\pi_1Alarm$: test $H_0:\pi_1=0$ vs $\pi_1\ne0$.
-- Validity requires $\operatorname{Corr}(Alarm,\text{study hours})=0$.
+- Validity requires $\mathrm{Corr}(Alarm,\text{study hours})=0$.
 - Exclusion could fail if the alarm causes stress that hurts scores directly.
 - IV SEs will almost surely exceed OLS SEs with a binary instrument.
 

@@ -35,7 +35,7 @@ Same mechanics as [topic 02](02-statistical-inference.md#the-t-statistic), with 
 
 Is the return to junior college equal to the return to university?
 
-$$se(\hat\beta_1-\hat\beta_2)=\sqrt{\operatorname{Var}\hat\beta_1+\operatorname{Var}\hat\beta_2-2\operatorname{Cov}(\hat\beta_1,\hat\beta_2)}$$
+$$se(\hat\beta_1-\hat\beta_2)=\sqrt{\mathrm{Var}\hat\beta_1+\mathrm{Var}\hat\beta_2-2\mathrm{Cov}(\hat\beta_1,\hat\beta_2)}$$
 
 Stata does not print the covariance, so **reparameterize**: let $\theta=\beta_1-\beta_2$, substitute $\beta_1=\theta+\beta_2$:
 
@@ -71,17 +71,17 @@ For $g$ groups: $q=(g-1)(k+1)$ and denominator df $=n-g(k+1)$. Requires equal er
 
 | Concept | Meaning |
 |---|---|
-| Consistency | $\operatorname{plim}\hat\beta_j=\beta_j$; needs only MLR.1–4′ |
+| Consistency | $\mathrm{plim}\hat\beta_j=\beta_j$; needs only MLR.1–4′ |
 | Asymptotic normality | under MLR.1–5, t and F are approximately valid **without** MLR.6 |
 | Rate | SEs shrink at $1/\sqrt n$ |
 
-$$\operatorname{plim}\hat\beta_j=\beta_j+\frac{\operatorname{Cov}(e_j,u)}{\operatorname{Var}(e_j)}$$
+$$\mathrm{plim}\hat\beta_j=\beta_j+\frac{\mathrm{Cov}(e_j,u)}{\mathrm{Var}(e_j)}$$
 
 Even with non-normal errors, use t critical values (they are a finite-sample refinement).
 
 **Residuals are consistent for the errors** because the $\hat\beta$'s are:
 
-$$\operatorname{plim}\hat u_t=\operatorname{plim}(y_t-\hat\beta_0-\hat\beta_1x_t)=y_t-\beta_0-\beta_1x_t=u_t$$
+$$\mathrm{plim}\hat u_t=\mathrm{plim}(y_t-\hat\beta_0-\hat\beta_1x_t)=y_t-\beta_0-\beta_1x_t=u_t$$
 
 **Lagrange multiplier test:** regress restricted-model residuals on all $x$'s; $LM=nR^2\sim\chi^2_q$.
 
