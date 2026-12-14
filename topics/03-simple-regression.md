@@ -245,6 +245,13 @@ $SST_x$ is a *sum*, so it also quadruples, and the SE again **halves**. That's t
 
 ---
 
+## How this connects
+
+- OLS with only an intercept is the mean, the first step of [chain 1](14-connecting-the-dots.md#chain-1-from-an-average-to-difference-in-differences).
+- $\mathrm{Var}(\hat\beta_1)=\sigma^2/SST_x$ is the starting point for robust, WLS and IV variances: [chain 2](14-connecting-the-dots.md#chain-2-one-variance-rule-six-standard-errors), [chain 5](14-connecting-the-dots.md#chain-5-unequal-noise-from-detection-to-fix).
+
+---
+
 ## When you see this
 
 | Trigger in the question | What it means | What to do | Common miss |

@@ -223,6 +223,13 @@ This $t$ is identical to the $t$ on $D$ in the regression $y=\beta_0+\beta_1D+u$
 
 ---
 
+## How this connects
+
+- The $t$ test is the first link in the testing chain that ends at Chow, LR, LM and Dickey–Fuller: [chain 3](14-connecting-the-dots.md#chain-3-t-f-chow-lr-lm-df-one-testing-idea).
+- Prediction vs estimation is the variance rule with two independent pieces: [chain 2](14-connecting-the-dots.md#chain-2-one-variance-rule-six-standard-errors).
+
+---
+
 ## When you see this
 
 | Trigger in the question | What it means | What to do | Common miss |

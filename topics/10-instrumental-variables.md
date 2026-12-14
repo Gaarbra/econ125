@@ -225,6 +225,13 @@ With $R^2_{x,z}=0.04$, the variance is 25 times larger and the SE 5 times larger
 
 ---
 
+## How this connects
+
+- Subtracting a confounder (controls) vs building exogeneity (IV): [chain 4](14-connecting-the-dots.md#chain-4-exogeneity-by-subtraction-or-by-construction).
+- With a binary instrument, the first stage and reduced form are both differences in means: [chain 1](14-connecting-the-dots.md#chain-1-from-an-average-to-difference-in-differences).
+
+---
+
 ## When you see this
 
 | Trigger in the question | What it means | What to do | Common miss |

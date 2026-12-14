@@ -345,6 +345,13 @@ Commit to true or false for each one before opening it. Any miss sends you back 
 
 ---
 
+## How this connects
+
+- All seven chains, each with one running example: [page 14](14-connecting-the-dots.md).
+- The one-table summary of which concept is secretly which: [the X is Y list](14-connecting-the-dots.md#the-x-is-y-list).
+
+---
+
 ## Practice
 
 **(a) Same as lecture.** A Stata table has $n=308$, $k=3$, Model SS 4.25, Residual SS 59. Find Root MSE and the overall $F$. (F2023 III.B.3)
@@ -380,4 +387,4 @@ Claim: zero sample correlation shows exogeneity. Verdict: false. Reason: OLS for
 
 ---
 
-[← Trends & persistence](12-trends-persistence-spurious-regression.md) · [Map](../README.md)
+[← Trends & persistence](12-trends-persistence-spurious-regression.md) · [Map](../README.md) · [Next: Connecting the dots →](14-connecting-the-dots.md)

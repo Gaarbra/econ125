@@ -212,6 +212,13 @@ It's still **consistent** if the series is stationary and weakly dependent and $
 
 ---
 
+## How this connects
+
+- FDL → MA(1) → AR(1) → random walk: [chain 7](14-connecting-the-dots.md#chain-7-time-from-lags-to-unit-roots).
+- The LRP's SE is the variance rule's "sum" case: [chain 2](14-connecting-the-dots.md#chain-2-one-variance-rule-six-standard-errors).
+
+---
+
 ## When you see this
 
 | Trigger in the question | What it means | What to do | Common miss |

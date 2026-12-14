@@ -298,6 +298,13 @@ $$\hat\sigma^2=\frac{SSR}{n-k-1} \qquad se(\hat\beta_j)=\sqrt{\frac{\hat\sigma^2
 
 ---
 
+## How this connects
+
+- OVB, partialling out, detrending and IV are one story about exogeneity: [chain 4](14-connecting-the-dots.md#chain-4-exogeneity-by-subtraction-or-by-construction).
+- The VIF formula and the IV variance formula say the same thing about discarded variation: [chain 4, step 6](14-connecting-the-dots.md#chain-4-exogeneity-by-subtraction-or-by-construction).
+
+---
+
 ## When you see this
 
 | Trigger in the question | What it means | What to do | Common miss |

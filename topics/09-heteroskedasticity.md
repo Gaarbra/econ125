@@ -266,6 +266,61 @@ The right divisor is always $\sqrt h$, which here is $x$.
 4. WLS with weights $1/\hat h_i$.
 5. Report **robust** SEs, in case $h$ is misspecified.
 
+**In one line:** FGLS is WLS where you don't know $h$, so you **estimate $h$ from the OLS residuals** first. "Feasible" means it uses only things you can compute from the data (Lecture 20).
+
+```mermaid
+flowchart LR
+  A[OLS] --> B[Residuals u-hat]
+  B --> C[Regress log of u-hat squared on x]
+  C --> D[h-hat = exp of fitted value]
+  D --> E[WLS: divide by sqrt of h-hat]
+  E --> F[Robust SEs]
+```
+
+### FGLS by hand with four observations
+
+**Smallest example.** $x=1,2,3,4$. Step 1 (OLS) gave residuals $1,\ -2,\ 4,\ -8$. Only their squares matter for FGLS, and these numbers are chosen so every step is exact.
+
+**Step 2: regress $\log\hat u^2$ on $x$.**
+
+| $x$ | $\hat u$ | $\hat u^2$ | $\log\hat u^2$ |
+|---|---|---|---|
+| 1 | 1 | 1 | 0 |
+| 2 | −2 | 4 | 1.386 |
+| 3 | 4 | 16 | 2.773 |
+| 4 | −8 | 64 | 4.159 |
+
+The log column rises by exactly $1.386=\log4$ per unit of $x$, so the regression fits perfectly: $\widehat{\log\hat u^2}=-1.386+1.386\,x$.
+
+**Step 3: exponentiate.** $\hat h=\exp(-1.386+1.386x)=4^{x-1}$, which gives $1,\ 4,\ 16,\ 64$. Each extra unit of $x$ multiplies the error variance by $e^{1.386}=4$, so it doubles the SD.
+
+**Step 4: WLS.** Divide every term (including the intercept column) by $\sqrt{\hat h}=1,\ 2,\ 4,\ 8$. Weights $1/\hat h=1,\ 0.25,\ 0.0625,\ 0.016$. The $x=4$ observation counts $1/64$ as much as the $x=1$ observation, because it's 8 times as noisy.
+
+**Step 5:** report robust SEs.
+
+**Name it.** That's the whole estimator: OLS, then a regression of log squared residuals, then WLS with the exponentiated fit. The log-then-exp step is what guarantees every $\hat h$ is positive. A straight regression of $\hat u^2$ on $x$ could predict a negative variance.
+
+> **Exact problem.** Residuals at $x=1,2,3,4$ are $3,\ -3,\ 3,\ -3$. Run steps 2–4.
+
+<details><summary>Answer</summary>
+
+$\hat u^2=9$ for everyone, so $\log\hat u^2=2.197$ for everyone: slope 0. $\hat h$ is the same constant for everyone, so all weights are equal and **FGLS = OLS**. With no heteroskedasticity to model, FGLS has nothing to fix (F2025 II.4: FGLS isn't more efficient when the data are homoskedastic).
+</details>
+
+> **Variant.** Residuals $8,\ -4,\ 2,\ -1$ at $x=1,2,3,4$. Which observation gets the most weight?
+
+<details><summary>Answer</summary>
+
+$\hat h=64,\ 16,\ 4,\ 1$ (the log line now falls by $\log4$ per unit). **$x=4$** gets the most weight, 64 times that of $x=1$. The fitted variance is falling in $x$, so the large-$x$ points are the precise ones.
+</details>
+
+**How FGLS connects to its neighbors:**
+- **WLS** is the same estimator when theory hands you $h$ (savings: $h=inc$). FGLS replaces "theory" with steps 2–3.
+- **LPM with WLS** is a known-form case: $\hat h=\hat y(1-\hat y)$ comes from $\mathrm{Var}=p(1-p)$, not from a log-residual regression ([page 08](08-binary-response-models.md#efficient-lpm-with-weighted-least-squares)). F2024 III.B.6 gives 1.75 points for the generic FGLS algorithm there and full credit for the LPM formula.
+- **OLS** is FGLS with a flat $\hat h$, as in the exact problem above.
+- **Breusch–Pagan** uses the same ingredient: it regresses $\hat u^2$ on the $x$'s to *test*. FGLS regresses $\log\hat u^2$ on the $x$'s to *fix*.
+- **Biased but consistent**, like IV and MLE: the weights come from the same data.
+
 > **Predict.** Is FGLS unbiased?
 
 <details><summary>Resolve</summary>
@@ -288,6 +343,13 @@ The right divisor is always $\sqrt h$, which here is $x$.
 | After FGLS you don't need robust SEs | False: robust protects against a wrong $h$ |
 | FGLS always beats OLS | False if errors are homoskedastic or $h$ is badly wrong |
 | Robust SE ≈ classical SE, so FGLS will help a lot | False: heteroskedasticity barely matters here |
+
+---
+
+## How this connects
+
+- Robust SE → Breusch–Pagan → WLS → FGLS → LPM weights → HAC: [chain 5](14-connecting-the-dots.md#chain-5-unequal-noise-from-detection-to-fix).
+- Robust SEs are the variance rule with unequal variances: [chain 2](14-connecting-the-dots.md#chain-2-one-variance-rule-six-standard-errors).
 
 ---
 

@@ -255,6 +255,13 @@ $LM=400(0.02)=8>5.99$: **reject**.
 
 ---
 
+## How this connects
+
+- $t$, $F$, Chow and LM are one testing idea: [chain 3](14-connecting-the-dots.md#chain-3-t-f-chow-lr-lm-df-one-testing-idea).
+- Reparameterizing is the one trick behind every combined SE: [chain 2](14-connecting-the-dots.md#chain-2-one-variance-rule-six-standard-errors).
+
+---
+
 ## When you see this
 
 | Trigger in the question | What it means | What to do | Common miss |

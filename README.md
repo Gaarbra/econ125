@@ -2,6 +2,8 @@
 
 Everything I learned in **Econ 125: Econometrics** (Claremont McKenna, Fall 2026, Prof. Ben Gillen; textbook: Wooldridge, *Introductory Econometrics*). Each topic links to a page with the key formulas, diagrams, simulated plots and worked examples from the textbook, Gillen's lectures and practice exams.
 
+**Want the flow first?** [Page 14](topics/14-connecting-the-dots.md) walks seven chains (an average becomes a dummy becomes DiD; an AR(1) with ρ = 1 becomes a random walk becomes a spurious regression), each with one small example carried through every step.
+
 **How to use this:** find the concept below, click it, and you land on the exact section. Every section is a short lesson built from something you already know:
 
 1. **Start from**: a fact you can accept as given.
@@ -34,6 +36,7 @@ flowchart TD
   F --> M[13 Problem-solving playbook]
   J --> M
   L --> M
+  M --> N[14 Connecting the dots]
 ```
 
 **The one question behind the whole course:** *does $x$ cause $y$, and how sure are we?* Topics 03–07 build the regression machine, 08–10 handle cases where its standard assumptions fail (binary $y$, unequal variance, endogenous $x$), and 11–12 adapt everything to data ordered in time.
@@ -139,6 +142,7 @@ flowchart TD
 - [Breusch–Pagan and White tests](topics/09-heteroskedasticity.md#testing-for-heteroskedasticity)
 - [Weighted least squares](topics/09-heteroskedasticity.md#weighted-least-squares)
 - [Feasible GLS](topics/09-heteroskedasticity.md#feasible-gls-fgls)
+- [FGLS by hand with four observations](topics/09-heteroskedasticity.md#fgls-by-hand-with-four-observations)
 - [Three observations: where the noise sits decides the SE](topics/09-heteroskedasticity.md#three-observations-where-the-noise-sits-decides-the-se)
 - [Why WLS divides by the square root of h](topics/09-heteroskedasticity.md#why-divide-by-the-square-root-of-h-not-by-h)
 - [When you see this (triggers and misses)](topics/09-heteroskedasticity.md#when-you-see-this)
@@ -192,6 +196,18 @@ flowchart TD
 - [Before you submit checklist](topics/13-problem-solving-playbook.md#before-you-submit)
 - [When you see this (triggers and misses)](topics/13-problem-solving-playbook.md#when-you-see-this)
 - [Answer-key problems in the 2023–2025 finals](topics/13-problem-solving-playbook.md#practice)
+
+
+### 14. [Connecting the Dots](topics/14-connecting-the-dots.md)
+*Seven chains, each carrying one small example through every step*
+- [From an average to difference-in-differences](topics/14-connecting-the-dots.md#chain-1-from-an-average-to-difference-in-differences)
+- [One variance rule, six standard errors](topics/14-connecting-the-dots.md#chain-2-one-variance-rule-six-standard-errors)
+- [t, F, Chow, LR, LM, DF: one testing idea](topics/14-connecting-the-dots.md#chain-3-t-f-chow-lr-lm-df-one-testing-idea)
+- [Exogeneity, by subtraction or by construction](topics/14-connecting-the-dots.md#chain-4-exogeneity-by-subtraction-or-by-construction)
+- [Unequal noise, from detection to fix](topics/14-connecting-the-dots.md#chain-5-unequal-noise-from-detection-to-fix)
+- [Binary outcomes, from a share to an S-curve](topics/14-connecting-the-dots.md#chain-6-binary-outcomes-from-a-share-to-an-s-curve)
+- [Time, from lags to unit roots (AR(1) with ρ = 1 is a random walk)](topics/14-connecting-the-dots.md#chain-7-time-from-lags-to-unit-roots)
+- [The "X is Y" list](topics/14-connecting-the-dots.md#the-x-is-y-list)
 
 ---
 

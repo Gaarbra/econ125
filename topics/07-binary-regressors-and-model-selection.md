@@ -277,6 +277,13 @@ flowchart TD
 
 ---
 
+## How this connects
+
+- Dummy = difference in means, dummy × dummy = DiD, full interaction = Chow: [chain 1](14-connecting-the-dots.md#chain-1-from-an-average-to-difference-in-differences).
+- Seasonal dummies and seasonal adjustment give the same slope (FWL): [chain 4](14-connecting-the-dots.md#chain-4-exogeneity-by-subtraction-or-by-construction).
+
+---
+
 ## When you see this
 
 | Trigger in the question | What it means | What to do | Common miss |

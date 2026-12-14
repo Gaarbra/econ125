@@ -272,6 +272,14 @@ If you got $-10$: unrestricted minus restricted. The unrestricted log-likelihood
 
 ---
 
+## How this connects
+
+- Share → LPM → $p(1-p)$ → probit → $\beta\,G'(z)$ → APE: [chain 6](14-connecting-the-dots.md#chain-6-binary-outcomes-from-a-share-to-an-s-curve).
+- The LPM's WLS is FGLS with a known $h$: [chain 5](14-connecting-the-dots.md#chain-5-unequal-noise-from-detection-to-fix).
+- LR is the likelihood version of the $F$ test: [chain 3](14-connecting-the-dots.md#chain-3-t-f-chow-lr-lm-df-one-testing-idea).
+
+---
+
 ## When you see this
 
 | Trigger in the question | What it means | What to do | Common miss |

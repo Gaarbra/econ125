@@ -328,6 +328,14 @@ If you said skewed, you applied the shape of the data to the shape of the estima
 
 ---
 
+## How this connects
+
+- The variance rule here is the root of every SE in the course: [chain 2](14-connecting-the-dots.md#chain-2-one-variance-rule-six-standard-errors).
+- The law of iterated expectations (overall mean = share-weighted group means) is what a dummy regression exploits: [chain 1](14-connecting-the-dots.md#chain-1-from-an-average-to-difference-in-differences).
+- The CLT is why $t$, $F$ and LM tests work with non-normal errors: [chain 3](14-connecting-the-dots.md#chain-3-t-f-chow-lr-lm-df-one-testing-idea).
+
+---
+
 ## When you see this
 
 | Trigger in the question | What it means | What to do | Common miss |

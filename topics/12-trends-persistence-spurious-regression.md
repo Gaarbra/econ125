@@ -357,6 +357,14 @@ Immediate: $b\,h=2(2)=4$. Long run: $bh/(1-\rho)=4/0.5=$ **8**. The lagged $y$ k
 
 ---
 
+## How this connects
+
+- AR(1) with $\rho=1$ is a random walk → spurious regression → Dickey–Fuller → differencing; $\rho<1$ in the errors → HAC: [chain 7](14-connecting-the-dots.md#chain-7-time-from-lags-to-unit-roots).
+- Leaving out a trend is OVB, and seasonal adjustment is partialling out: [chain 4](14-connecting-the-dots.md#chain-4-exogeneity-by-subtraction-or-by-construction).
+- Dickey–Fuller is a $t$ test with special critical values: [chain 3](14-connecting-the-dots.md#chain-3-t-f-chow-lr-lm-df-one-testing-idea).
+
+---
+
 ## When you see this
 
 | Trigger in the question | What it means | What to do | Common miss |

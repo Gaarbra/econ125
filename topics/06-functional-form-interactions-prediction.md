@@ -232,6 +232,13 @@ The mean interval **halves** (its SE is $\propto1/\sqrt n$). The individual inte
 
 ---
 
+## How this connects
+
+- The quadratic-slope SE and the prediction interval are both the variance rule: [chain 2](14-connecting-the-dots.md#chain-2-one-variance-rule-six-standard-errors).
+- Interactions with a dummy become separate regressions and then the Chow test: [chain 1](14-connecting-the-dots.md#chain-1-from-an-average-to-difference-in-differences).
+
+---
+
 ## When you see this
 
 | Trigger in the question | What it means | What to do | Common miss |
