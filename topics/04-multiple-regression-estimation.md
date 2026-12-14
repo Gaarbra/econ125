@@ -57,6 +57,41 @@ $e_1$ is uncorrelated with the controls, so the part of $y$ explained by the con
 
 The same logic explains why detrending or seasonally adjusting data first gives the same slope as including trend and season dummies ([topic 12](12-trends-persistence-spurious-regression.md#seasonality)).
 
+### Four observations: partialling out by hand
+
+**Smallest example.** Four people. $x_1$ is hours of tutoring, $x_2$ is a control (1 if in the honors section), $y$ is the exam score.
+
+| Person | $x_1$ | $x_2$ | $y$ |
+|---|---|---|---|
+| A | 1 | 0 | 2 |
+| B | 2 | 0 | 3 |
+| C | 3 | 1 | 5 |
+| D | 4 | 1 | 6 |
+
+**Step 1: residuals of $x_1$ on the control.** Regressing $x_1$ on the dummy $x_2$ fits each group's mean: 1.5 for $x_2=0$, 3.5 for $x_2=1$. Residuals: $e_1=(-0.5,\ 0.5,\ -0.5,\ 0.5)$. This is tutoring *relative to others in the same section*.
+
+**Step 2: regress $y$ on $e_1$.** $\hat\beta_1=\dfrac{\sum e_{i1}y_i}{\sum e_{i1}^2}=\dfrac{-1+1.5-2.5+3}{1}=$ **1.0** point per hour.
+
+**Check.** The full regression of $y$ on $x_1$ and $x_2$ fits exactly: $y=1+1.0\,x_1+1.0\,x_2$. Same 1.0.
+
+**Compare.** Regress $y$ on $x_1$ alone: slope $=7/5=$ **1.4**. The extra 0.4 is the honors effect, credited to tutoring because honors students also tutor more. That's the OVB formula below: $\beta_2\tilde\delta_1=1.0\times0.4=0.4$, where $\tilde\delta_1=0.4$ is the slope of $x_2$ on $x_1$.
+
+**Name it.** Partialling out = keep the **residuals of $x$ on the controls**, then regress $y$ on those residuals. Only within-group variation in $x$ is used.
+
+> **Exact problem (F2025 II.3).** Explain $e_j$ and $v_j$ in $\hat\beta_j=\mathrm{Cov}(e_j,v_j)/\mathrm{Var}(e_j)$ and how each is calculated.
+
+<details><summary>Answer</summary>
+
+$e_j$: the experimental variation in $x_j$, the part uncorrelated with the other $x$'s. It's the residual from the control regression of $x_j$ on all the other $x$'s. $v_j$: the valid uncontrolled variation in $y$, the part uncorrelated with the other $x$'s. It's the residual from the predictive regression of $y$ on all the other $x$'s.
+</details>
+
+> **Variant.** Change D's tutoring to 5 hours. What is $e_1$ now, and does the multiple-regression slope use the fact that honors students tutor more?
+
+<details><summary>Answer</summary>
+
+Group means: 1.5 and 4. $e_1=(-0.5,\ 0.5,\ -1,\ 1)$. No: only gaps *within* each section are used, so the honors-vs-regular difference in tutoring is thrown away.
+</details>
+
 ---
 
 ## MLR assumptions (Gauss–Markov)
@@ -132,6 +167,35 @@ If you divided by 9: you regressed $x_1$ on $x_2$. The auxiliary regression is t
 Bias $=-2(0.25)=-0.5$, so the slope is **too small**: $E[\tilde\beta_1]=0.5$.
 
 **If you kept +0.5:** you are remembering the last answer instead of multiplying the two signs. Bias sign = sign($\beta_2$) × sign(corr).
+</details>
+
+### The sign rule as two facts
+
+For an omitted variable $z$, answer two yes/no-and-sign questions:
+
+1. **Does $z$ affect $y$?** Sign of $\beta_z$: + or −.
+2. **Is $z$ related to $x$?** Sign of $\mathrm{Corr}(x,z)$: + or −.
+
+**Bias sign = (sign 1) × (sign 2).** If either answer is "no," there's no bias.
+
+> **Exact problem (F2024 I.B.1).** Women's labor-force participation on education. Omitted: how progressive local attitudes to women's rights are.
+
+<details><summary>Answer</summary>
+
+1. Progressive attitudes raise participation: **+**.
+2. Progressive places also educate women more: **+**.
+
+$(+)(+)=+$: the education coefficient is **too big**.
+</details>
+
+> **Variant (F2023 I.A.1).** Health score on doctor visits. Omitted: diet quality.
+
+<details><summary>Answer</summary>
+
+1. Better diet raises health: **+**.
+2. People with better diets visit the doctor less: **−** (the key's choice; it could be argued either way).
+
+$(+)(-)=-$: the visits coefficient is **too small**, so it can make doctor visits look harmful.
 </details>
 
 ### Step 2: sign it without numbers
@@ -234,6 +298,21 @@ $$\hat\sigma^2=\frac{SSR}{n-k-1} \qquad se(\hat\beta_j)=\sqrt{\frac{\hat\sigma^2
 
 ---
 
+## When you see this
+
+| Trigger in the question | What it means | What to do | Common miss |
+|---|---|---|---|
+| "identify an omitted variable that would bias $\beta_1$" | OVB | name one that affects $y$ **and** is related to $x$ | naming one that affects only $y$ |
+| "greater than, less than, or the same as if included" | bias sign | sign($\beta_z$) × sign(corr($x,z$)); + means the short estimate is bigger | flipping the comparison |
+| "explain what $e_j$ represents" | FWL | residual of $x_j$ on the other $x$'s: experimental variation | describing $v_j$ |
+| "two regressors correlated 0.95" | multicollinearity | bigger SEs, **no bias**; VIF $=1/(1-R_j^2)$ | saying biased |
+| "control explains y but not x" | good control | include it: smaller SE, same slope | leaving it out |
+| "control is caused by x" | bad control (mediator) | leave it out | including it "to be safe" |
+| "Kelley Blue Book value", "another forecast of y" | bad control | leave it out | including it for fit |
+| "more data will fix the bias" | OVB is inconsistency | false | agreeing |
+
+---
+
 ## Worked examples
 
 **1. Wage equation (Wooldridge Ex. 3.2).**
@@ -247,7 +326,7 @@ $$\widehat{\log(wage)}=0.284+0.092\,educ+0.0041\,exper+0.022\,tenure \qquad R^2=
 Holding experience and tenure fixed, one more year of education predicts about **9.2%** higher wages, up from 8.3% ([topic 03](03-simple-regression.md#worked-examples)). In this sample, education is negatively related to experience (more schooling means fewer years working at a given age), and experience raises wages, so the simple regression had negative OVB.
 </details>
 
-**2. Signing OVB (Gillen practice finals).**
+**2. Signing OVB (F2025 I.A.1 and F2023 I.A.1).**
 
 <details><summary>Solution</summary>
 
@@ -282,6 +361,31 @@ $1/(1-0.95^2)=10.26$. SEs are inflated by $\sqrt{10.26}\approx3.2$ relative to u
 
 It's (nearly) uncorrelated with $x$, so there was no OVB, and it explains part of $y$, which reduces $\hat\sigma^2$.
 </details>
+
+### Three levels
+
+**(a) Same as lecture.** Exam score on sleep. Name an omitted variable, sign both links and the bias. (F2025 I.A.1)
+
+<details><summary>Answer</summary>
+
+Study hours. It raises scores (+) and well-prepared students sleep more (+), so the bias is $(+)(+)=+$: the sleep coefficient is **greater** than it would be with study hours included.
+</details>
+
+**(b) Numbers changed.** $\beta_1=2$, $\beta_2=-1$, $\mathrm{Cov}(x_1,x_2)=3$, $\mathrm{Var}(x_1)=6$. Expected short-regression slope?
+
+<details><summary>Answer</summary>
+
+$\tilde\delta_1=3/6=0.5$; bias $=-1\times0.5=-0.5$; $E[\tilde\beta_1]=1.5$, **too small**.
+</details>
+
+**(c) Reworded.** "Cities with more police have more crime. A council member concludes police cause crime." What's going on, in OVB terms?
+
+<details><summary>Answer</summary>
+
+Omitted: underlying crime risk (or city size). It raises crime (+) and cities with high risk hire more police (+). The bias is positive, so the police coefficient is pushed up and can turn a crime-reducing effect positive. Reverse causality is also present, which needs IV.
+</details>
+
+**Real exam questions:** F2025 I.A.1 (sleep and study hours), F2024 I.B.1 (education and progressive attitudes), F2023 I.A.1 (doctor visits and diet), F2025 II.3 (partialling out: $e_j$ and $v_j$).
 
 ---
 

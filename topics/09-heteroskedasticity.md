@@ -89,6 +89,60 @@ $$\frac{\mathrm{Var}_{WHE}(\hat\beta_j)}{\mathrm{Var}_{classical}(\hat\beta_j)}\
 
 Stata: `reg y x1 x2, robust`. After a robust regression, `test` gives a robust Wald $F$. The SSR-based $F$ from page 05 assumes homoskedasticity and is invalid here.
 
+### Three observations: where the noise sits decides the SE
+
+**Smallest example.** Three observations with $x=-1,\ 0,\ 1$. Then $\bar x=0$ and $\sum x_i^2=2$. The OLS slope is
+
+$$\hat\beta_1=\frac{\sum x_iy_i}{\sum x_i^2}=\frac{-y_1+0\cdot y_2+y_3}{2}=\frac{y_3-y_1}{2}$$
+
+The middle point gets **zero weight**. The slope only uses the two end points.
+
+Let the errors have variances $\sigma_1^2,\sigma_2^2,\sigma_3^2$. The slope is $\tfrac12y_3-\tfrac12y_1$, so by $\mathrm{Var}(aX+bY)$ with independent errors:
+
+$$\text{true }\mathrm{Var}(\hat\beta_1)=\frac{\sigma_1^2+\sigma_3^2}{4}$$
+
+The usual formula pretends every point has the *average* variance:
+
+$$\text{usual }\mathrm{Var}(\hat\beta_1)=\frac{\bar\sigma^2}{\sum x_i^2}=\frac{(\sigma_1^2+\sigma_2^2+\sigma_3^2)/3}{2}$$
+
+If all three variances are equal, both give $\sigma^2/2$. If not, they split.
+
+**Name the rule.** Noise far from $\bar x$ (where the weights are big): the usual SE is **too small**. Noise near $\bar x$ (where the weights are small): the usual SE is **too big**. The robust formula weights each squared residual by $(x_i-\bar x)^2$, so it gets this right.
+
+> **Exact problem.** $x=-1,0,1$ with error variances $(4,1,4)$: noise at the ends. True and usual variances of $\hat\beta_1$? Which is bigger?
+
+<details><summary>Answer</summary>
+
+Quantity: the variance of the slope, in (units of $y$ per unit of $x$) squared.
+- True: $(4+4)/4=$ **2.0**.
+- Usual: average variance $9/3=3$, divided by 2 = **1.5**.
+
+The usual formula is **too small** (1.5 < 2.0). The $t$ statistic would be too big, and you'd over-reject.
+</details>
+
+> **Variant: noise in the middle.** Same $x$, variances $(1,4,1)$.
+
+<details><summary>Answer</summary>
+
+- True: $(1+1)/4=$ **0.5**. The noisy middle point gets zero weight.
+- Usual: $6/3=2$, divided by 2 = **1.0**.
+
+The usual formula is **too big** (1.0 > 0.5). The robust SE would be *smaller* than the classical SE.
+</details>
+
+> **Variant: four points.** $x=-3,-1,1,3$, so $\sum x_i^2=20$ and $\mathrm{Var}(\hat\beta_1)=\sum x_i^2\sigma_i^2/20^2$. Compare true and usual for variances $(4,1,1,4)$ and then $(1,4,4,1)$.
+
+<details><summary>Answer</summary>
+
+Usual for both: average variance $10/4=2.5$, divided by 20 = **0.125**.
+- Ends noisy $(4,1,1,4)$: true $=(9\cdot4+1+1+9\cdot4)/400=74/400=$ **0.185**. Usual too small.
+- Middle noisy $(1,4,4,1)$: true $=(9+4+4+9)/400=26/400=$ **0.065**. Usual too big.
+
+Same rule as three points. Far-from-mean points carry weight $x_i^2$: 9 here, versus 1 for the inner points.
+</details>
+
+> **Course link.** F2025 II.2.b asks exactly this with two scatterplots: Panel A (even spread) gives robust ≈ classical; Panel B (spread grows away from $\bar x$) gives robust > classical. Lecture 19 isn't in the project files, so this section was checked against the F2024 and F2025 exams.
+
 ---
 
 ## Testing for heteroskedasticity
@@ -153,6 +207,51 @@ The variance of an average of $m_i$ draws is $\sigma^2/m_i$ (page 01), so $h_i=1
 
 Other known-form case: the LPM ($h=p(1-p)$, [topic 08](08-binary-response-models.md#efficient-lpm-with-weighted-least-squares)).
 
+### Why divide by the square root of h, not by h
+
+**Smallest example.** An error $u$ has variance 9. Divide it by 3: $u/3$ has variance $9/3^2=1$. Dividing by a number shrinks the variance by that number **squared**: $\mathrm{Var}(cu)=c^2\mathrm{Var}(u)$.
+
+**Name it.** If $\mathrm{Var}(u\mid x)=\sigma^2h$, you want a divisor $d$ with $\mathrm{Var}(u/d)=\sigma^2h/d^2$ equal to a constant. That needs $d^2=h$, so $d=\sqrt h$:
+
+$$\mathrm{Var}\Big(\frac{u}{\sqrt h}\Big)=\frac{\sigma^2h}{h}=\sigma^2$$
+
+Dividing by $h$ itself gives $\sigma^2h/h^2=\sigma^2/h$, which still varies across observations. It overcorrects.
+
+> **Exact problem.** $\mathrm{Var}(u\mid x)=\sigma^2x$ (savings and income, F2023 II.4.b). What do you divide by? What's the transformed intercept term?
+
+<details><summary>Answer</summary>
+
+Divide every term by $\sqrt x$:
+
+$$\frac{y}{\sqrt x}=\beta_0\frac{1}{\sqrt x}+\beta_1\frac{x}{\sqrt x}+\frac{u}{\sqrt x}=\beta_0\frac{1}{\sqrt x}+\beta_1\sqrt x+\frac{u}{\sqrt x}$$
+
+The intercept $\beta_0$ now multiplies the **regressor** $1/\sqrt x$. There's no constant left, so run it with `nocons`. That's Gillen's Approach 1 (Lecture 20, slide 10): `gen const = 1/(h)^0.5`, then `regress savt const inct, nocons robust`.
+</details>
+
+> **Variant: h = x².** $\mathrm{Var}(u\mid x)=\sigma^2x^2$. Transform the model and say what happens to the intercept and slope.
+
+<details><summary>Answer</summary>
+
+$\sqrt{x^2}=x$, so divide by $x$:
+
+$$\frac{y}{x}=\beta_0\frac1x+\beta_1+\frac ux$$
+
+The roles swap. The **constant** of the transformed model estimates $\beta_1$ (the original slope), and the coefficient on $1/x$ estimates $\beta_0$ (the original intercept). Report them under their original names.
+</details>
+
+> **Test yourself: compute the variance of u/d.** $\mathrm{Var}(u\mid x)=\sigma^2x^2$. Find $\mathrm{Var}(u/d)$ for $d=\sqrt x$, $d=x$ and $d=x^2$. Which one is constant?
+
+<details><summary>Answer</summary>
+
+- $d=\sqrt x$: $\sigma^2x^2/x=\sigma^2x$. Still varies.
+- $d=x$: $\sigma^2x^2/x^2=\sigma^2$. **Constant.**
+- $d=x^2$: $\sigma^2x^2/x^4=\sigma^2/x^2$. Overcorrected.
+
+The right divisor is always $\sqrt h$, which here is $x$.
+</details>
+
+**Equivalent shortcut.** Running the original regression with weights $1/h$ (`regress sav inc [aweight = 1/h], robust`) gives the same estimates. The weight is $1/h$ because each squared residual is $(u/\sqrt h)^2=u^2/h$. Gillen's slides use robust SEs in both approaches.
+
 ---
 
 ## Feasible GLS (FGLS)
@@ -189,6 +288,22 @@ Other known-form case: the LPM ($h=p(1-p)$, [topic 08](08-binary-response-models
 | After FGLS you don't need robust SEs | False: robust protects against a wrong $h$ |
 | FGLS always beats OLS | False if errors are homoskedastic or $h$ is badly wrong |
 | Robust SE ≈ classical SE, so FGLS will help a lot | False: heteroskedasticity barely matters here |
+
+---
+
+## When you see this
+
+| Trigger in the question | What it means | What to do | Common miss |
+|---|---|---|---|
+| "residuals fan out as x grows" | heteroskedasticity | no bias; the usual SE is wrong; use robust SEs | claiming OLS is biased |
+| "spread is largest far from the mean of x" | noise sits on the high-leverage points | robust SE **bigger** than classical | assuming robust is always bigger, or always the same |
+| "spread is largest near the mean of x" | noise sits where the weights are small | robust SE **smaller** than classical | same |
+| "p-value 0.30 on Breusch–Pagan" | fail to reject | no evidence of heteroskedasticity; robust SEs still fine | saying it proves homoskedasticity |
+| "White test: neither t significant, F p = 0.000" | jointly significant | reject homoskedasticity | judging by the individual $t$'s |
+| "variance proportional to income" | known form, $h=inc$ | divide everything by $\sqrt{inc}$, no constant | dividing by $inc$ |
+| "after FGLS, which SEs?" | the weights may be wrong | still use robust | dropping robust |
+| "robust ≈ classical" | heteroskedasticity is small | little to gain from FGLS | expecting a big efficiency gain |
+| "5 million observations" | the SE formula is still wrong | use robust; big $n$ doesn't fix the formula | "big n fixes it" |
 
 ---
 
@@ -235,6 +350,31 @@ To guarantee a positive variance estimate $\hat h_i$.
 
 Only if $h$ is correctly specified. If you're not sure, use the robust Wald test.
 </details>
+
+### Three levels
+
+**(a) Same as lecture.** $x=-1,0,1$ with error variances $(9,1,9)$. True and usual $\mathrm{Var}(\hat\beta_1)$. Robust bigger or smaller than classical?
+
+<details><summary>Answer</summary>
+
+True $=(9+9)/4=4.5$. Usual $=(19/3)/2=3.17$. The usual formula is too small, so robust is **bigger**.
+</details>
+
+**(b) Numbers changed.** Same $x$, variances $(1,9,1)$.
+
+<details><summary>Answer</summary>
+
+True $=(1+1)/4=0.5$. Usual $=(11/3)/2=1.83$. The usual formula is too big, so robust is **smaller**.
+</details>
+
+**(c) Reworded.** "Household savings are much more variable for rich households. You want the most precise estimate of the savings slope and valid SEs." Write the transformed regression and the Stata options.
+
+<details><summary>Answer</summary>
+
+With $h=inc$: regress $sav/\sqrt{inc}$ on $1/\sqrt{inc}$ and $inc/\sqrt{inc}$, `nocons robust`. Or `regress sav inc [aweight = 1/inc], robust`. Robust in case $h$ is wrong.
+</details>
+
+**Real exam questions:** F2025 II.2 (robust formula, Panel A vs B), F2024 II.2 (robust/classical ratio; equals 1 under MLR.5), F2023 II.2 (WHE formula; FGLS when robust ≈ classical), F2023 II.4 (Breusch–Pagan steps; $h=inc$), F2023 II.6 and F2025 II.4 (true/false on FGLS), F2024 III.B.5 (White test), F2023 III.B.1.b (add `, robust` to an LPM).
 
 ---
 

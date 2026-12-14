@@ -82,6 +82,31 @@ Turning point: $0.298/(2\times0.0061)=24.4$ years. At 30: $0.298-0.0122(30)=-0.0
 
 $$\Delta y=(\beta_1+2\beta_2x_0)h+\beta_2h^2$$
 
+**The habit: prediction after minus prediction before.** You don't need the formula above if you plug in twice.
+
+$\widehat{wage}=3.73+0.298\,exper-0.0061\,exper^2$. From 10 to 15 years:
+- Before: $3.73+2.98-0.61=6.10$.
+- After: $3.73+4.47-1.3725=6.8275$.
+- After minus before: **+0.73 dollars per hour**.
+
+The slope at 10 times 5 gives $0.176\times5=0.88$, which **overstates** because the curve flattens over those 5 years.
+
+> **Exact problem (F2024 III.B.3).** $\widehat{own}=\dots+0.3\,linc-0.05\,linc^2$, with $linc=\log(\text{income in thousands})=4$. Income rises 10%. Effect on the probability of owning?
+
+<details><summary>Answer</summary>
+
+Quantity: the change in ownership probability, in percentage points. 10% means $\Delta linc=0.10$, so $linc$ goes from 4 to 4.1.
+
+After minus before: $0.3(0.1)-0.05(4.1^2-4^2)=0.03-0.05(0.81)=-0.0105$: **about 1 percentage point lower**. The key's derivative shortcut, $0.1(0.3-0.4)=-0.01$, agrees to rounding.
+</details>
+
+> **Variant.** Same model, $linc=2$ (income of about 7.4 thousand dollars). Effect of a 10% rise?
+
+<details><summary>Answer</summary>
+
+$0.3(0.1)-0.05(2.1^2-2^2)=0.03-0.05(0.41)=0.0095$: **about +1 percentage point**. The sign flips because $linc=2$ is below the turning point $0.3/(2\times0.05)=3$.
+</details>
+
 ### Step 3: the SE of the slope at a point
 
 **Start from:** reparameterization (page 05).
@@ -125,6 +150,19 @@ Rules:
 - Center $z$ (use $z-\bar z$ or $z-c$ in the interaction) to read the effect at a useful value, with its SE.
 - "Does $z$ matter at all?" tests $\beta_2=\beta_3=0$ jointly with an $F$ test, since $z$ enters in two places.
 - Always keep the main effects when an interaction is included.
+
+**Plug in twice here too.** $\widehat{happy}=\dots+0.02\,prest+0.01\,inc+0.001\,inc\cdot prest$. Prestige rises from 10 to 25 at income 30:
+
+$$\text{after}-\text{before}=0.02(25-10)+0.001(30)(25-10)=0.30+0.45=0.75\ \text{points}$$
+
+The $0.01\,inc$ term is the same before and after, so it cancels. Every term without prestige in it drops out.
+
+> **Variant.** At prestige 20, income rises from 30 to 50 thousand dollars. Effect on happiness?
+
+<details><summary>Answer</summary>
+
+$0.01(20)+0.001(20)(20)=0.20+0.40=$ **+0.60 points**. Now the $0.02\,prest$ term cancels.
+</details>
 
 ### SE of an effect
 
@@ -194,6 +232,21 @@ The mean interval **halves** (its SE is $\propto1/\sqrt n$). The individual inte
 
 ---
 
+## When you see this
+
+| Trigger in the question | What it means | What to do | Common miss |
+|---|---|---|---|
+| "$x$ and $x^2$ both in the model" | slope changes with $x$ | slope $=\beta_1+2\beta_2x$; effect = after minus before | reading $\beta_1$ as the effect |
+| "interpret $\beta_1$" in a quadratic or interaction | effect when the other term is 0 | say "when $x=0$" or "when $z=0$" | giving it as the average effect |
+| "decreasing returns to scale in income" | $\beta_2<0$ | concave; check the turning point is in range | sign of $\beta_1$ |
+| "SE of the effect at $x_0$" | a combination | regress on $x$ and $(x-x_0)^2$, or interact with $(z-c)$ | adding SEs |
+| "10% increase" with a log regressor | $\Delta\log x=0.10$ | plug 4 and 4.1, subtract | using 10 |
+| "realized value" or "for one person" | prediction interval | $\hat y\pm c\sqrt{se(\hat y)^2+\hat\sigma^2}$ | leaving out $\hat\sigma^2$ |
+| "MSR" or "Residual MS" vs "Root MSE" | $\hat\sigma^2$ vs $\hat\sigma$ | square Root MSE before adding | adding $\hat\sigma$ to a variance |
+| "4 years × coefficient", "SE of that" | scaled effect | SE $\times\lvert\Delta x\rvert$ | SE $\times(\Delta x)^2$ |
+
+---
+
 ## Worked examples
 
 **1. Wage and experience (Wooldridge §6.2).**
@@ -214,7 +267,7 @@ Marginal effect $=0.298-0.0122\,exper$. The first year adds about 30 cents per h
 Turning point $=0.545/(2\cdot0.062)=4.4$ rooms, below most of the data, so for typical houses more rooms raise price. At 6 rooms the slope is $-0.545+2(0.062)(6)=0.199$: one more room raises price by about **19.9%**.
 </details>
 
-**3. Log income in a quadratic (Gillen practice final).** Home ownership (a 0/1 outcome) on $linc=\log(income)$, with income in thousands of dollars, and $linc^2$; $\hat\beta_1=0.3$, $\hat\beta_2=-0.05$.
+**3. Log income in a quadratic (F2024 III.B.1–4).** Home ownership (a 0/1 outcome) on $linc=\log(income)$, with income in thousands of dollars, and $linc^2$; $\hat\beta_1=0.3$, $\hat\beta_2=-0.05$.
 
 <details><summary>Solution</summary>
 
@@ -223,7 +276,7 @@ Turning point $=0.545/(2\cdot0.062)=4.4$ rooms, below most of the data, so for t
 - For its SE: regress on $linc$ and $(linc-4)^2$; the coefficient on $linc$ equals $\beta_1+8\beta_2$.
 </details>
 
-**4. Prediction interval (Gillen practice final).** Prediction 0.7 with SE 0.1, residual mean square (MSR) 0.25.
+**4. Prediction interval (F2025 III.B.1).** Prediction 0.7 with SE 0.1, residual mean square (MSR) 0.25.
 
 <details><summary>Solution</summary>
 
@@ -250,6 +303,31 @@ $\sqrt{9+16}=5$.
 
 A minimum (U-shape). The slope starts negative if $\beta_1<0$ and rises as $x$ grows.
 </details>
+
+### Three levels
+
+**(a) Same as lecture.** $\widehat{own}=\dots+0.3\,linc-0.05\,linc^2$. Interpret $\beta_1$, and write the regression that gives the SE of the effect at $linc=4$. (F2024 III.B.1, III.B.4)
+
+<details><summary>Answer</summary>
+
+$\beta_1$: the change in ownership probability per unit of $linc$ for a household with $linc=0$ (income of 1,000 dollars). Regression: $own$ on $linc$, $(linc-4)^2$, age and lavgprice; the coefficient on $linc$ is $\beta_1+8\beta_2$.
+</details>
+
+**(b) Numbers changed.** $\widehat{avgpts}=10+1.4\,exper-0.1\,exper^2$. Effect of going from 3 to 4 years, and where points peak. (F2025 Midterm II, Section III)
+
+<details><summary>Answer</summary>
+
+After minus before: $1.4(1)-0.1(16-9)=1.4-0.7=$ **+0.7 points per game**. Peak at $1.4/(2\times0.1)=7$ years.
+</details>
+
+**(c) Reworded.** "Quarterly GDP growth has intercept 0.70 and MSR 0.25. Forecast SE for the mean is 0.10. Give a 95% band for what *actually* happens next quarter with no climate shocks." (F2025 III.B.1)
+
+<details><summary>Answer</summary>
+
+$0.70\pm2\sqrt{0.10^2+0.25}=0.70\pm2(0.51)=[-0.32,\ 1.72]$ percent.
+</details>
+
+**Real exam questions:** F2024 III.B.1–4 (quadratic in log income: interpretation, returns to scale, 10% effect, SE regression), F2025 III.A.1 (interpreting $\beta_1$ in a quadratic LPM), F2025 II.6 (scaled effect, SE and CI), F2025 III.B.1 (prediction interval for a realized value), F2023 III.B.1.a (main effect in an interaction).
 
 ---
 

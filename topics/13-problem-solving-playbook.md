@@ -112,6 +112,92 @@ Name them precisely and don't list extras: listing MLR.5 for unbiasedness is mar
 
 ---
 
+## Null, decision, meaning
+
+**Start small.** A $t$ test gives $t=2.5$ against a 5% critical value of 1.96. Three lines:
+- **Null:** $\beta=0$.
+- **Decision:** $2.5>1.96$, reject.
+- **Meaning:** $x$ has a nonzero effect on $y$ (positive, since $t>0$).
+
+Most lost points come from getting the decision right and the meaning backwards. Every test in the course fits one row of this table.
+
+| Test | H0 | Reject when | Reject means | Fail to reject means |
+|---|---|---|---|---|
+| $t$ test | $\beta=c$ | $\lvert t\rvert>$ critical value, or $p<\alpha$ | $\beta$ differs from $c$ | data are consistent with $c$ (not proof that $\beta=c$) |
+| $F$ test | all $q$ restrictions hold | $F>$ critical value (right tail only) | at least one restriction is false | the restrictions fit the data |
+| Chow | groups share all $k+1$ coefficients | $F>$ critical value, df $(k+1,\ n-2(k+1))$ | the groups' regressions differ | no evidence of group differences |
+| Dickey–Fuller | unit root ($\theta=0$) | statistic **below** the critical value (more negative, e.g. $-3.5<-2.86$) | stationary ("stable"); less worry about spurious regression | unit root plausible: difference the series |
+| Breusch–Pagan / White | homoskedastic | $F$ or $LM>$ critical value | heteroskedasticity: use robust SEs or WLS | no evidence of heteroskedasticity (robust SEs are still safe) |
+| AR(1) residual test | $\rho=0$ | $\lvert t\rvert>$ critical value | serial correlation: use Newey–West | no evidence; Newey–West is still safe |
+| First-stage relevance | $\pi_1=0$ (instrument irrelevant) | $t$ or $F$ beyond critical value; Gillen's rule: first-stage $F\ge12$ | the instrument moves $x$ (relevant) | weak or irrelevant instrument: IV is unreliable |
+| LR test (probit/logit) | the $q$ restrictions hold | $2(\log\mathcal L_{ur}-\log\mathcal L_r)>\chi^2_q$ critical value | the restricted variables matter | the restrictions fit the data |
+
+**The rule: write three lines every time.** Null. Decision. Meaning.
+
+> **Exact problem (F2025 I.B.4.c).** A Dickey–Fuller test on regression residuals gives $p=0.63$. Write the three lines.
+
+<details><summary>Answer</summary>
+
+- Null: the residuals have a unit root (non-stationary).
+- Decision: $p=0.63>0.05$, fail to reject.
+- Meaning: the residuals look non-stationary, so the regression is likely spurious. Difference the data.
+</details>
+
+> **Reworded variant.** You regress the change in a residual on its lagged level and get a $t$ of $-3.9$. The table gives $-2.86$ at 5%. Three lines.
+
+<details><summary>Answer</summary>
+
+- Null: unit root.
+- Decision: $-3.9<-2.86$, reject.
+- Meaning: the residuals are stationary, so the levels regression is not spurious on this evidence.
+</details>
+
+---
+
+## Before you submit
+
+Run this list on every answer, in order.
+
+1. **Sign of every effect.** Did you state up or down? Does it match the sign of the coefficient (and of the change in $x$)?
+2. **Units.** Percentage points (LPM, probability changes) vs percent (log $y$) vs log points (raw log differences) vs levels in $y$'s units. "Thousands of dollars" and "hundreds of thousands of rides" count.
+3. **Which $\beta$ applies.** A scaled effect is $\Delta x\cdot\hat\beta$. A combined effect is $\hat\beta_1+\hat\beta_3z$ or $\hat\beta_1+2\hat\beta_2x$. A main effect alone is the effect when the other variable is 0.
+4. **SE too big or too small?** Scaled effect: SE $\times\lvert\Delta x\rvert$. Combined effect: needs the covariance, or a reparameterized regression.
+5. **Degrees of freedom.** Regression: $n-k-1$. Chow: numerator $k+1$, denominator $n-2(k+1)$.
+6. **Copy each number from the problem once more.** Compare digit by digit with what you used.
+
+> **Exact problem (F2025 II.6).** $\widehat{\ln wage}=1.20+0.08\,educ$, SE 0.01 on $educ$. Effect of 12 → 16 years, its SE, and the 99% CI ($t_{0.995}=2.64$). Run the checklist.
+
+<details><summary>Answer</summary>
+
+Quantity: the change in wages from 4 more years of education, in percent.
+- Effect: $4\times0.08=0.32$, about **+32%** (log $y$, so percent; positive).
+- SE: $4\times0.01=0.04$.
+- 99% CI: $0.32\pm2.64(0.04)=[0.214,\ 0.426]$. Used the 99.5% quantile, as the checklist requires.
+</details>
+
+> **Reworded variant.** Same regression. Effect of going from 16 down to 14 years, with SE.
+
+<details><summary>Answer</summary>
+
+$-2\times0.08=-0.16$, about **16% lower** wages. SE $=\lvert-2\rvert\times0.01=0.02$. The SE is never negative.
+</details>
+
+---
+
+## When you see this
+
+| Trigger in the question | What it means | What to do | Common miss |
+|---|---|---|---|
+| "residuals fan out as x grows" | heteroskedasticity | no bias; the usual SE is wrong; use robust SEs | claiming OLS is biased |
+| "p-value 0.30 on Breusch–Pagan" | fail to reject | no evidence of heteroskedasticity | saying it proves homoskedasticity |
+| "DF statistic −1.3, critical value −2.86" | above the critical value: fail to reject | unit root plausible; difference the series | saying the series is stable |
+| "high R-squared with two trending series" | spurious regression warning | test residuals with DF; difference both and regress changes | trusting the R-squared |
+| "unrelated variable has 5 million obs" | more data doesn't fix SE assumptions or bias | fix the model or the SE formula | "big n fixes it" |
+| "Do not include any unnecessary assumptions" | minimal assumption set | list only what the claim needs (table above) | listing MLR.5 for unbiasedness |
+| "write the three lines" or any "test" question | null, decision, meaning | use the table in this page | right decision, backwards meaning |
+
+---
+
 ## Classic traps
 
 Predict the right version of each before reading the fix.
@@ -256,6 +342,41 @@ Commit to true or false for each one before opening it. Any miss sends you back 
 
 **False.** It may be large but imprecise.
 </details>
+
+---
+
+## Practice
+
+**(a) Same as lecture.** A Stata table has $n=308$, $k=3$, Model SS 4.25, Residual SS 59. Find Root MSE and the overall $F$. (F2023 III.B.3)
+
+<details><summary>Answer</summary>
+
+Residual MS $=59/304=0.194$, Root MSE $=0.441$. $F=(4.25/3)/0.194\approx7.30$.
+</details>
+
+**(b) Numbers changed.** $n=160$, $k=2$, Model SS 26.5, Residual SS 11.5. Find $R^2$, Residual MS and $F$. (Same layout as F2025 III.A)
+
+<details><summary>Answer</summary>
+
+$R^2=26.5/38=0.697$. Residual MS $=11.5/157=0.0732$. $F=(26.5/2)/0.0732\approx181$.
+</details>
+
+**(c) Reworded.** "The OLS residuals are uncorrelated with every regressor and sum to zero. A colleague concludes that MLR.4 holds." Write the three lines a grader wants: claim, verdict, reason.
+
+<details><summary>Answer</summary>
+
+Claim: zero sample correlation shows exogeneity. Verdict: false. Reason: OLS forces these properties in every sample through its first-order conditions; MLR.4 is about the true error $u$, which you can't observe.
+</details>
+
+**Real exam questions that use this page:** F2023 II.1 (minimal assumptions for Newey–West), F2024 II.1 (minimal assumptions for consistent residuals), F2025 II.1 (TS vs MLR assumptions), and every Section II true/false (F2023 II.6–7, F2024 II.4–5, F2025 II.4–5).
+
+> **Source check: answer-key problems found in the three finals.** Each one is explained on the page named.
+> - **F2024 II.5** marks "TS.4 fails ⇒ MLR.5 fails" as true. The implication runs the other way ([page 11](11-time-series-foundations-distributed-lags.md#worked-examples)).
+> - **F2025 III.A.5.c**: the printed F table matches $F(2,154)$, but the test has 3 restrictions. With $F(3,154)$, $F=3.30$ gives $p\approx0.022$, not 0.04 ([page 05](05-multiple-regression-inference.md#worked-examples)).
+> - **F2023 III.B.4.d**: the Chow denominator should be $n-2(k+1)=1989-8=1981$, not 1,985 ([page 05](05-multiple-regression-inference.md#chow-test-do-two-groups-share-one-regression)).
+> - **F2024 III.A.8.c.ii**: the key says "reject the null hypothesis that recessions affect housing start dynamics." The null is *no* difference, and $F=2.10$ fails to reject it at 5% (it rejects at 10%) ([page 07](07-binary-regressors-and-model-selection.md#full-interactions-and-the-chow-test)).
+> - **F2024 III.B**: a 0/1 variable with mean 0.35 must have SD $\sqrt{0.35\times0.65}=0.477$, not 0.150. The printed logit numbers also imply a PEA near 0.002, not "about the same" as the LPM's 0.020 ([page 08](08-binary-response-models.md#worked-examples)).
+> - **F2023 III.B.2.a** drops the minus sign: $t=-0.014/0.008=-1.75$.
 
 ---
 

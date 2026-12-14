@@ -96,6 +96,33 @@ Same slope: $H_0:\delta_1=0$ (**$t$ test**). No difference at all: $H_0:\delta_0
 **If you used a $t$ on $\delta_0$ for "no difference":** a zero intercept gap at $educ=0$ says nothing about the gap at other education levels when the slopes differ.
 </details>
 
+### The plug-in table: set the dummy, collect terms
+
+**Smallest example.** $\widehat{\log wage}=0.40-0.20\,female+0.08\,educ-0.01\,female\cdot educ$.
+
+Set the dummy to each value, then collect the intercept terms and the $educ$ terms:
+
+| Group | Set | Intercept | Slope on $educ$ |
+|---|---|---|---|
+| Men | $female=0$ | $0.40$ | $0.08$ |
+| Women | $female=1$ | $0.40-0.20=0.20$ | $0.08-0.01=0.07$ |
+
+The gap at any education level is after minus before: (women's line) − (men's line) $=-0.20-0.01\,educ$. At 12 years: $-0.32$, about **32% lower** (exactly 27% lower).
+
+> **Exact problem (F2023 II.3).** $\widehat{lCEOSal}=3.50+0.25\,lSales+0.01\,roe+0.50\,cons-0.05\,lSales\cdot cons-0.005\,roe\cdot cons$. Coefficients for consumer-goods firms only?
+
+<details><summary>Answer</summary>
+
+Set $cons=1$ and collect: intercept $3.50+0.50=4.00$; $lSales$: $0.25-0.05=0.20$; $roe$: $0.01-0.005=0.005$.
+</details>
+
+> **Variant.** Same model. The salary gap between consumer and non-consumer firms with $lSales=10$ and $roe=20$?
+
+<details><summary>Answer</summary>
+
+Consumer minus non-consumer $=0.50-0.05(10)-0.005(20)=0.50-0.50-0.10=-0.10$: about **10% lower** pay at consumer firms (exactly 9.5% lower).
+</details>
+
 ### Dummy × dummy
 
 $$y=\beta_0+\beta_1F+\beta_2M+\beta_3(F\cdot M)+u$$
@@ -135,6 +162,24 @@ $$y=\beta_0+\beta_1x_1+\beta_2x_2+\delta_0D+\delta_1Dx_1+\delta_2Dx_2+u$$
 - So **δ = (group 1 estimate) − (group 0 estimate)** when the groups are fit separately.
 - Fitting each group separately gives the same coefficients, and $SSR_{ur}=SSR_A+SSR_B$.
 - Test $H_0:$ all $\delta=0$ with the [Chow F test](05-multiple-regression-inference.md#chow-test-do-two-groups-share-one-regression).
+
+**Degrees-of-freedom check.** Numerator: $k+1$ (every coefficient that pooling forces to be shared, intercept included). Denominator: $n-2(k+1)$, with $n$ counting **both** groups. The fully interacted model estimates $2(k+1)$ coefficients, which is where the denominator comes from. Gillen's slide (Lecture 17, slide 34) gives the general case: $(k+1)(g-1)$ and $n-(k+1)g$.
+
+> **Exact problem (F2025 III.A.5).** Urban and non-urban markets, each with intercept, $xpriceT$ and $xpriceT^2$ ($k=2$), $n=160$. Null and both df?
+
+<details><summary>Answer</summary>
+
+$H_0:\delta_0=\delta_1=\delta_2=0$. Numerator df $=3$. Denominator $=160-6=154$.
+</details>
+
+> **Variant (F2024 III.A.5–8).** Recession and non-recession periods, $k=2$, $n=480$. Null and both df. The statistic is $F=2.10$, and the 10% and 5% critical values are 2.09 and 2.62. Three lines.
+
+<details><summary>Answer</summary>
+
+Null: $\delta_0=\delta_1=\delta_2=0$ (no difference in dynamics). df: 3 and $480-6=474$. Decision: $2.10>2.09$, reject at 10%; $2.10<2.62$, fail to reject at 5%. Meaning: weak evidence that recession dynamics differ; not significant at conventional levels.
+
+> **Source check (F2024 III.A.8.c.ii).** The key concludes "we would reject the null hypothesis that recessions affect housing start dynamics at conventional levels." The null is that recessions **don't** change the dynamics, and at 5% we **fail to reject** it. The key's sentence has the null reversed. The intended meaning matches the answer above. Also III.A.8.c.i: $F>1$ means adding the interactions **raises** $\bar R^2$ (page 07, model selection).
+</details>
 
 > **Predict.** Separate regressions give intercepts 0.465 (urban) and 0.405 (non-urban), and price slopes 0.650 and 0.600. Non-urban is the base. What are $\hat\delta_0$ and $\hat\delta_1$ in the pooled interacted model?
 
@@ -232,23 +277,38 @@ flowchart TD
 
 ---
 
+## When you see this
+
+| Trigger in the question | What it means | What to do | Common miss |
+|---|---|---|---|
+| "estimate the model separately for each group" | full interaction | $\delta$ = (group-1 estimate) − (base estimate) | reporting the group-1 estimate as $\delta$ |
+| "dropped all non-consumer firms" | plug-in table | set the dummy to 1, add main effect + interaction | giving the interaction alone |
+| "interpret $\beta_1$ with an interaction" | base group at 0 of the other variable | say which group and which value | calling it the average effect |
+| "no difference at all between groups" | all $\delta$'s zero | $F$ (Chow) with $k+1$ restrictions | one $t$ test on the intercept dummy |
+| "stars from 1 to 3" | ordinal variable | dummies, then test equal steps | one number assuming equal steps |
+| "adjusted R² higher or lower" after adding $q$ variables | $F$ vs 1 | higher if $F>1$ | using significance |
+| "Kelley Blue Book value" as a regressor | bad control | leave it out | picking the model with the top $R^2$ |
+| "log y with a dummy coefficient 0.40" | big jump | $100(e^{0.40}-1)=49\%$ | "40%" |
+
+---
+
 ## Worked examples
 
-**1. Recovering interaction coefficients (Gillen practice final).** Separate fits for urban and non-urban markets: intercepts 0.465 and 0.405; price slopes 0.650 and 0.600.
+**1. Recovering interaction coefficients (F2025 III.A.4).** Separate fits for urban and non-urban markets: intercepts 0.465 and 0.405; price slopes 0.650 and 0.600.
 
 <details><summary>Solution</summary>
 
 In the pooled interacted model, $\hat\delta_0=0.465-0.405=0.06$ and $\hat\delta_1=0.650-0.600=0.05$.
 </details>
 
-**2. Consumer-goods CEOs (Gillen practice final).** Base coefficients (3.50, 0.25, 0.01), interactions with $cons$ (0.50, −0.05, −0.005).
+**2. Consumer-goods CEOs (F2023 II.3).** Base coefficients (3.50, 0.25, 0.01), interactions with $cons$ (0.50, −0.05, −0.005).
 
 <details><summary>Solution</summary>
 
 A regression on consumer firms only would give (4.00, 0.20, 0.005).
 </details>
 
-**3. Choosing a car-price model (Gillen practice final).**
+**3. Choosing a car-price model (F2023 II.5).**
 
 <details><summary>Solution</summary>
 
@@ -275,6 +335,31 @@ No. $\bar R^2$ rises whenever their joint $F>1$, far below any significance thre
 
 $100(e^{-0.25}-1)=-22.1\%$.
 </details>
+
+### Three levels
+
+**(a) Same as lecture.** Separate fits: non-urban intercept 0.405, slope 0.600; urban 0.465 and 0.650. Find $\hat\beta_0$, $\hat\beta_1$, $\hat\delta_0$, $\hat\delta_1$ in the interacted model with non-urban as base. (F2025 III.A.4)
+
+<details><summary>Answer</summary>
+
+$\hat\beta_0=0.405$, $\hat\beta_1=0.600$, $\hat\delta_0=0.06$, $\hat\delta_1=0.05$.
+</details>
+
+**(b) Numbers changed.** Michelin prices: one-star mean 150, two-star 230, three-star 400 dollars. With one-star as base, write the dummy coefficients. Do the steps look equal? (F2024 II.6)
+
+<details><summary>Answer</summary>
+
+$\delta_2=80$, $\delta_3=250$. Equal steps would need $\delta_3=2\delta_2=160$. The third star is worth far more than the second, so the single "stars" regressor is a poor fit.
+</details>
+
+**(c) Reworded.** "Model A includes KBB value and has $\bar R^2=0.84$. Model B uses miles and MPG in logs, $\bar R^2=0.60$. Model C uses quadratics, $\bar R^2=0.58$. Which is most informative about the v6 engine's value?" (F2023 II.5)
+
+<details><summary>Answer</summary>
+
+Model B (the key's Model III). A's KBB value is a bad control: it already prices in the engine. Between the rest, pick the higher $\bar R^2$.
+</details>
+
+**Real exam questions:** F2025 III.A.4–5 (separate fits to interaction coefficients; Chow), F2024 III.A.5–8 (recession interactions; $F$ and $\bar R^2$), F2024 II.6 (star dummies), F2023 II.3 (consumer-goods CEO interactions), F2023 II.5 (KBB bad control; $\bar R^2$), F2023 III.B.4 (white vs minority applicants, Chow).
 
 ---
 

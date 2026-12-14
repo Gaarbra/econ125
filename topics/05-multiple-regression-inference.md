@@ -77,6 +77,8 @@ $$se(\hat\beta_1-\hat\beta_2)=\sqrt{\mathrm{Var}\hat\beta_1+\mathrm{Var}\hat\bet
 **No.** The table gives both SEs but not $\mathrm{Cov}(\hat\beta_1,\hat\beta_2)$. Dropping the covariance gives the wrong answer, since estimates of related coefficients are usually correlated.
 </details>
 
+**Get the combination from "after minus before."** Compare one person with an extra year of junior college to one with an extra year of university, same everything else. Predicted $\log(wage)$ after minus before is $\beta_1\cdot1-\beta_2\cdot1=\beta_1-\beta_2$. Whenever you can't tell which combination a question wants, write the two predictions and subtract.
+
 ### Step 2: reparameterize
 
 **Move.** Make $\theta$ itself a coefficient so that Stata prints its SE. Substitute $\beta_1=\theta+\beta_2$ into $\log(wage)=\beta_0+\beta_1jc+\beta_2univ+\beta_3exper+u$ and collect terms:
@@ -185,6 +187,30 @@ $q=(3-1)(3)=6$, df $=160-3(3)=151$. $F=\dfrac{(11.5-10.2)/6}{10.2/151}=\dfrac{0.
 **If you kept $q=3$:** $q$ counts the coefficients the pooled model forces to be equal. Each extra group adds $k+1$ more.
 </details>
 
+### Degrees-of-freedom check for Chow
+
+**Smallest example.** Two groups, a model with $k=1$ slope, $n=10$ people. Each group's regression estimates 2 coefficients (intercept + slope), so the unrestricted model estimates $2\times2=4$. Residual df $=10-4=6=n-2(k+1)$. Pooling forces 2 coefficients to be shared, so the numerator df is $k+1=2$.
+
+**Name it.** Numerator $k+1$. Denominator $n-2(k+1)$. Count $n$ as **both groups together**, and $k$ as slopes only.
+
+> **Exact problem (F2024 III.A.8).** $n=480$, $k=2$ (int, int lagged), recession SSR 750, non-recession SSR 6,750, pooled SSR 7,600. Write $F$ and both df.
+
+<details><summary>Answer</summary>
+
+$SSR_{ur}=7{,}500$. $F=\dfrac{(7600-7500)/3}{7500/474}=\dfrac{33.3}{15.8}\approx2.11$. Numerator df 3, denominator $480-6=474$. The key's 10%/5% critical values (2.09, 2.62) say: reject at 10%, not at 5%.
+</details>
+
+> **Variant (F2023 III.B.4).** White applicants $n=1{,}681$, minority $n=308$, $k=3$, SSRs 134 and 59, pooled SSR 202. Write $F$ with both df.
+
+<details><summary>Answer</summary>
+
+$n=1{,}989$, $q=k+1=4$, denominator $1{,}989-2(4)=$ **1,981**.
+
+$$F=\frac{(202-193)/4}{193/1981}\approx23.1$$
+
+> **Source check.** The F2023 key writes the denominator as $193/1{,}985$. That's the residual df of the *pooled* model ($n-k-1$), not the unrestricted Chow model. The correct df is 1,981. The statistic barely changes (23.1 either way) and the conclusion is the same, but the df is a common point deduction.
+</details>
+
 ---
 
 ## Asymptotics
@@ -229,6 +255,21 @@ $LM=400(0.02)=8>5.99$: **reject**.
 
 ---
 
+## When you see this
+
+| Trigger in the question | What it means | What to do | Common miss |
+|---|---|---|---|
+| "test $\beta=0.5$" or any nonzero value | Stata's $t$ is for 0 only | $t=(\hat\beta-0.5)/se$ | reading the printed $t$ |
+| "SE of $\hat\beta_1-\hat\beta_2$" or "of $2(\beta_1+\beta_2)$" | needs the covariance | covariance formula, or reparameterize and read the SE | adding SEs |
+| "do these variables jointly matter" | several restrictions | $F$ test; $q$ = number of restrictions | two separate $t$ tests |
+| "individually insignificant but jointly…" | collinearity | trust the $F$ | calling it a contradiction |
+| "test $\beta=1$ by moving $x$ to the left" | $y$ changed | SSR form of $F$ only | using the $R^2$ form |
+| "separate regressions for two groups" | Chow | $SSR_{ur}=SSR_A+SSR_B$; df $(k+1,\ n-2(k+1))$ | using the pooled $n-k-1$ |
+| "use the CDF table to get the p-value" | table reading | two-sided: $2[1-F(\lvert t\rvert)]$; $F$ test: $1-F(F)$ | forgetting the 2, or doubling an $F$ p-value |
+| "residuals not normal, which critical values" | finite-sample refinement | still use $t$ | switching to normal |
+
+---
+
 ## Worked examples
 
 **1. Junior college vs university (Wooldridge §4.4).** $\hat\theta=-0.0102$ (SE 0.0069).
@@ -256,14 +297,14 @@ $$F=\frac{(1.880-1.822)/4}{1.822/83}=0.661$$
 That's below the 10% critical value of 2.01 (and the 5% value of 2.48), with $p\approx0.62$. Fail to reject rationality.
 </details>
 
-**4. Group differences (Gillen practice final).** Pooled SSR = 11.5; urban SSR = 5.8; rural SSR = 5.0; $n=160$; 3 coefficients per group.
+**4. Group differences (F2025 III.A.5).** Pooled SSR = 11.5; urban SSR = 5.8; rural SSR = 5.0; $n=160$; 3 coefficients per group.
 
 <details><summary>Solution</summary>
 
 $$F=\frac{(11.5-10.8)/3}{10.8/154}\approx3.33 \Rightarrow p\approx0.021$$
 </details>
 
-> **Source check.** For example 4, the exact p-value from $F_{3,154}$ is **0.021**. If a key gives about 0.04, it was read off a coarse table or rounded badly. Both reject at 5%, so the conclusion is the same. Also, in example 3, 2.01 is the **10%** critical value; some solutions label it 5%, which is wrong (the 5% value is about 2.48).
+> **Source check (F2025 III.A.5.c).** The key reads $p\approx0.04$ for $F=3.30$ from the exam's F table. But that table's quantiles (95%: 3.05, 96%: 3.29, 99%: 4.74) match $F(2,154)$, and the test has **3** restrictions ($\delta_0=\delta_1=\delta_2=0$). With $F(3,154)$ the 95% value is 2.66 and $p\approx$ **0.022**. Both reject at 5%. On the exam, use the table you're given, but know why it can disagree with a calculator. Also, in example 3, 2.01 is the **10%** critical value; some solutions label it 5%, which is wrong (the 5% value is about 2.48).
 
 ---
 
@@ -283,6 +324,31 @@ No. Imposing $\beta=1$ changes the dependent variable (you move $x$ to the left 
 
 $|t|=\sqrt4=2>1.96$: significant.
 </details>
+
+### Three levels
+
+**(a) Same as lecture.** $\hat\beta_{exprat}=0.0045$, $\hat\beta_{interaction}=-0.015$ ($t=-2.00$). Null for "exprat makes no contribution," the test, and its exact distribution under the classical model with $n=1{,}989$, $k=3$. (F2023 III.B.1.b)
+
+<details><summary>Answer</summary>
+
+$H_0:\beta_2=0$ and $\beta_3=0$. $F$ test, distributed $F(2,\ 1985)$ under $H_0$.
+</details>
+
+**(b) Numbers changed.** Coefficient $-0.014$, SE 0.008. Compute $t$ and the two-sided p-value using $F_t(1.75)=0.96$. (F2023 III.B.2)
+
+<details><summary>Answer</summary>
+
+$t=-1.75$ (keep the sign; the key drops it). $p=2(1-0.96)=0.08$. Not significant at 5%.
+</details>
+
+**(c) Reworded.** "A housing-starts model has $\beta_1$ on today's rate and $\beta_2$ on last month's. You need a CI for the long-run effect of a 2-point rise, but Stata only prints separate SEs." What regression do you run? (F2024 III.A.4.b)
+
+<details><summary>Answer</summary>
+
+Let $\theta=\beta_1+\beta_2$, so $\beta_1=\theta-\beta_2$. Regress $starts_t$ on $int_t$ and $(int_{t-1}-int_t)$. The coefficient on $int_t$ is $\hat\theta$ with its SE; the long-run effect is $2\hat\theta$ with SE $2\,se(\hat\theta)$.
+</details>
+
+**Real exam questions:** F2023 III.B.1–2 (joint $F$; missing $t$; p-value from a CDF table), F2023 III.B.4 and F2025 III.A.5 (Chow $F$; see the source checks), F2024 III.A.4 and III.A.8 (SE of a combination; Chow with lags), F2025 III.A.2 ($t$ test of $\beta_0=0.5$), F2025 II.5 (non-normal errors still use $t$), F2023 II.1.a (residuals consistent because the $\hat\beta$'s are).
 
 ---
 

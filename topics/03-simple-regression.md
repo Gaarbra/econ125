@@ -151,6 +151,34 @@ $\Delta\widehat{wage}\approx(2.4/100)(10)=0.24$ **dollars per hour** (up).
 **If you said 24% or 2.4 dollars:** you used the log-level rule on a level-log model. Ask which side has the log. A log on the $x$ side means "per 1% change in $x$, $y$ changes by $\beta/100$ in its own units."
 </details>
 
+### The habit: effect is prediction after minus prediction before
+
+**Smallest example.** $\widehat{\log(wage)}=0.584+0.083\,educ$. Effect of going from 12 to 16 years:
+
+- Before: $0.584+0.083(12)=1.580$.
+- After: $0.584+0.083(16)=1.912$.
+- After minus before: $0.332$ log points.
+
+With $\log y$ on the left, multiply by 100 for an approximate percent: **about +33%**. The exact change is $100(e^{0.332}-1)=39\%$. For a change this big, the approximation is off by 6 points.
+
+**Name it.** For any model, **effect = $\hat y$(after) − $\hat y$(before)**. In a straight line it collapses to $\hat\beta\,\Delta x$. In curved models (page 06) it's the only safe method.
+
+**Percent changes in $x$.** When $x$ is in logs, type a 10% change as $\Delta\log x=0.10$ (exactly $\log1.1=0.0953$). Not 10, and not 0.05.
+
+> **Exact problem (F2025 II.6.a).** $\widehat{\ln wage}=1.20+0.08\,educ$. Education rises from 12 to 16. State the quantity, then compute.
+
+<details><summary>Answer</summary>
+
+Quantity: the percent change in hourly wages. After minus before: $0.08(16)-0.08(12)=0.32$ log points, about **+32%** (exactly 37.7%).
+</details>
+
+> **Variant.** $\widehat{wage}=-0.90+2.4\log(tenure)$, wage in dollars per hour. Tenure rises 10%. Effect?
+
+<details><summary>Answer</summary>
+
+After minus before $=2.4[\log(1.1\,tenure)-\log(tenure)]=2.4\log1.1=2.4(0.0953)=0.229$: about **+0.23 dollars per hour**. The rule-of-thumb $2.4\times0.10=0.24$ is close.
+</details>
+
 ### Rescaling
 
 > **Predict.** In a level-level wage regression, wage switches from dollars to cents. What happens to $\hat\beta_1$, its SE, its $t$ and $R^2$?
@@ -217,6 +245,20 @@ $SST_x$ is a *sum*, so it also quadruples, and the SE again **halves**. That's t
 
 ---
 
+## When you see this
+
+| Trigger in the question | What it means | What to do | Common miss |
+|---|---|---|---|
+| "log(wage) on educ, coefficient 0.083" | log-level | about $100\times0.083=8.3\%$ per year; exact $100(e^{\beta}-1)$ for big changes | "0.083 dollars" |
+| "effect of going from 12 to 16 years" | a 4-unit change | after minus before: $4\hat\beta$, SE $=4\,se$ | using one year |
+| "10% increase in x" with $\log x$ | $\Delta\log x=0.10$ | multiply $\hat\beta$ by 0.10 | typing 10 or 0.05 |
+| "residuals are uncorrelated with x" | OLS forces it | says nothing about $E[u\mid x]$ | treating it as evidence of exogeneity |
+| "R-squared is only 0.05" | low fit | can still be unbiased; affects precision only | "the estimate is biased" |
+| "salary in thousands of dollars" | units | multiply coefficients by 1,000 to state dollars | reporting 18.5 dollars |
+| "SSE" or "SSR" | naming conventions | Wooldridge/Gillen: SSE explained, SSR residual | swapping them |
+
+---
+
 ## Worked examples
 
 **1. CEO salary and return on equity (Wooldridge Ex. 2.3).**
@@ -266,6 +308,31 @@ Ability, family background and so on sit in $u$ and are likely correlated with e
 
 Either the regression has no intercept (only the intercept's first-order condition forces $\sum\hat u_i=0$) or it's rounding error. With an intercept, the residuals sum to exactly zero.
 </details>
+
+### Three levels
+
+**(a) Same as lecture.** $\widehat{\ln wage}=1.20+0.08\,educ$, SE 0.01. Effect of 4 more years of school, and its SE. (F2025 II.6.a–b)
+
+<details><summary>Answer</summary>
+
+$4\times0.08=0.32$, about **+32%**. SE $=4\times0.01=0.04$.
+</details>
+
+**(b) Numbers changed.** $\widehat{\ln wage}=0.90+0.06\,educ$, SE 0.015. Effect of going from 16 down to 13 years, with SE.
+
+<details><summary>Answer</summary>
+
+$-3\times0.06=-0.18$, about **18% lower** (exactly 16.5% lower). SE $=3\times0.015=0.045$.
+</details>
+
+**(c) Reworded.** "A firm's CEO pay is in thousands of dollars, and return on equity is in percentage points. The slope is 18.501. A board member says one point of ROE is worth 18.5 dollars." Correct the statement.
+
+<details><summary>Answer</summary>
+
+One more point of ROE predicts **18,501 dollars** more salary: the coefficient is in thousands of dollars per percentage point.
+</details>
+
+**Real exam questions:** F2025 II.6 (scaled effect, its SE and the 99% CI in a log-level model), F2024 III.B.1 (interpreting a coefficient on log income), F2023 III.B.1.a (interpreting a slope when another variable is 0).
 
 ---
 

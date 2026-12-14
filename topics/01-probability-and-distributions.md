@@ -328,6 +328,20 @@ If you said skewed, you applied the shape of the data to the shape of the estima
 
 ---
 
+## When you see this
+
+| Trigger in the question | What it means | What to do | Common miss |
+|---|---|---|---|
+| "Var(2X − Y)" | variance of a combination | $a^2\mathrm{Var}X+b^2\mathrm{Var}Y+2ab\,\mathrm{Cov}$ | dropping $ab$ or its sign |
+| "SE of 4 × the coefficient" | scaled estimate | SE × 4 (variance × 16) | multiplying the SE by 16 |
+| "average across groups" | law of iterated expectations | weight group means by group shares | an unweighted average |
+| "correlation is zero, so independent?" | only linear | not necessarily ($Y=X^2$) | yes |
+| "non-normal residuals, which critical values?" | CLT | still use $t$ (a finite-sample refinement) | switching to normal |
+| "quadruple the sample" | SE $\propto1/\sqrt n$ | SE halves | SE quarters |
+| "biased but consistent" | the bias vanishes as $n$ grows | acceptable in large samples (IV, FGLS, MLE) | treating it as unbiased |
+
+---
+
 ## Worked examples
 
 **1. Variance of a portfolio (Wooldridge App. B style).** $X$ and $Y$ have variances 4 and 9 and covariance −2. Find $\mathrm{Var}(2X-Y)$.
@@ -368,6 +382,31 @@ By iterated expectations, $E[xu]=E\big[x\,E[u\mid x]\big]=E[x\cdot0]=0$, and $E[
 
 SD: $2\times1000=2000$ dollars. Variance: $2000^2=4{,}000{,}000$ dollars squared.
 </details>
+
+### Three levels
+
+**(a) Same as lecture.** $\mathrm{Var}X=4$, $\mathrm{Var}Y=9$, $\mathrm{Cov}=-2$. Find $\mathrm{Var}(2X-Y)$.
+
+<details><summary>Answer</summary>
+
+$16+9+2(2)(-1)(-2)=33$.
+</details>
+
+**(b) Numbers changed.** $\mathrm{Var}X=1$, $\mathrm{Var}Y=4$, $\mathrm{Cov}=1.5$. Find $\mathrm{Var}(X-2Y)$.
+
+<details><summary>Answer</summary>
+
+$1+4(4)+2(1)(-2)(1.5)=1+16-6=11$.
+</details>
+
+**(c) Reworded.** "A wage regression gives an education coefficient of 0.08 with SE 0.01. What is the SE of the predicted effect of 4 more years?" (F2025 II.6.b)
+
+<details><summary>Answer</summary>
+
+That's $\mathrm{Var}(4\hat\beta)=16\,\mathrm{Var}(\hat\beta)$, so SE $=4\times0.01=0.04$.
+</details>
+
+**Real exam questions:** F2025 II.5 (CLT and $t$ vs normal critical values), F2025 II.6.b (SE of a scaled coefficient), F2023 II.1.a (consistency of residuals uses plim rules).
 
 ---
 

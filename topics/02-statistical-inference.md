@@ -223,6 +223,21 @@ This $t$ is identical to the $t$ on $D$ in the regression $y=\beta_0+\beta_1D+u$
 
 ---
 
+## When you see this
+
+| Trigger in the question | What it means | What to do | Common miss |
+|---|---|---|---|
+| "99% confidence interval" | 0.5% in each tail | use the **99.5%** quantile | using 99% |
+| "90% confidence interval" | 5% in each tail | use the 95% quantile (1.65) | using 90% (1.28) |
+| "two-sided p-value from a CDF table" | both tails | $2[1-F(\lvert t\rvert)]$ | forgetting the 2 |
+| "test $\beta_0=0.5$" | null other than 0 | $(\hat\beta-0.5)/se$ | using the printed $t$ |
+| "p = 0.06, reject at 5%?" | $p>\alpha$ | fail to reject | rejecting because it's "close" |
+| "fail to reject, so the effect is zero" | false | data consistent with zero and with large values | treating it as proof |
+| "estimate negative, $H_1:\beta>0$" | wrong side | one-sided $p>0.5$ | halving the two-sided $p$ |
+| "2-sigma rule" | rough 95% | $\pm2\,se$ | using 1.96 is also fine |
+
+---
+
 ## Worked examples
 
 **1. Reading a p-value from a CDF table (Gillen practice final).** A coefficient is −0.014 with SE 0.008. The $t$-table gives $F(1.75)=0.96$.
@@ -268,6 +283,31 @@ Above 0.5. The data point the wrong way, so they give no evidence for $H_1$.
 
 $t$ halves, the p-value rises, and the CI width doubles.
 </details>
+
+### Three levels
+
+**(a) Same as lecture.** Effect 0.32, SE 0.04, $t_{0.995}=2.64$. 99% CI. (F2025 II.6.c)
+
+<details><summary>Answer</summary>
+
+$0.32\pm2.64(0.04)=[0.214,\ 0.426]$.
+</details>
+
+**(b) Numbers changed.** Effect 0.10 (a 10% patent increase), SE 0.05. 90% CI using the table's 95% quantile 1.65. (F2023 III.A.1.c)
+
+<details><summary>Answer</summary>
+
+$0.10\pm1.65(0.05)=[0.0175,\ 0.1825]$: between about 2% and 18%.
+</details>
+
+**(c) Reworded.** "The lagged-residual coefficient is 0.10 with SE 0.10, and the table gives $F_t(1.00)=0.84$." Two-sided p-value and conclusion. (F2024 II.7.c–d)
+
+<details><summary>Answer</summary>
+
+$t=1$, $p=2(1-0.84)=0.32$. Fail to reject $\rho=0$. Newey–West is still the safe choice.
+</details>
+
+**Real exam questions:** F2025 II.6.c (99% CI), F2025 III.A.2 ($H_0:\beta_0=0.5$; $p=0.06$), F2023 III.A.1.c (90% CI), F2023 III.B.2 (missing $t$; two-sided p from a CDF table), F2024 II.7.c–d ($t$ and p from a CDF table), F2024 III.A.4.c (99% CI with 2.59).
 
 ---
 
